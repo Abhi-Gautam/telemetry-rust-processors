@@ -22,3 +22,20 @@ pub fn all() -> Vec<&'static dyn Job> {
 pub fn by_id(id: &str) -> Option<&'static dyn Job> {
     all().into_iter().find(|j| j.id().eq_ignore_ascii_case(id))
 }
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn job_ids_are_unique_and_well_formed() {
+        let mut seen = std::collections::BTreeSet::new();
+        for job in super::all() {
+            let id = job.id().as_bytes();
+            assert!(
+                id.len() == 3 && b"MRH".contains(&id[0]) && id[1..].iter().all(u8::is_ascii_digit),
+                "job id {:?} must match [MRH][0-9][0-9]",
+                job.id()
+            );
+            assert!(seen.insert(job.id()), "duplicate job id {}", job.id());
+        }
+    }
+}
