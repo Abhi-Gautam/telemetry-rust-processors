@@ -20,5 +20,9 @@ done
 sudo -n unshare --net -- setpriv --reuid=nobody --regid=nogroup --clear-groups -- "$bin" "${args[@]}"
 if [ -n "$out" ]; then
   mkdir -p "$(dirname "$out")"
-  cp "$work/out/out.jsonl" "$out"
+  # The output was written by the sandboxed user: accept only a regular file, never a link it planted.
+  if [ -L "$work/out/out.jsonl" ] || [ ! -f "$work/out/out.jsonl" ]; then
+    echo "replay output is not a regular file" >&2; exit 1
+  fi
+  cp --no-dereference "$work/out/out.jsonl" "$out"
 fi
