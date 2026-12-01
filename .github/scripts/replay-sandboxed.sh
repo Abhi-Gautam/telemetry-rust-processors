@@ -22,7 +22,9 @@ for i in "${!args[@]}"; do
 done
 # shellcheck disable=SC2016
 sudo -n unshare --net --pid --fork --kill-child --mount -- sh -c '
-  for d in /tmp /var/tmp /dev/shm /run/lock; do [ -d "$d" ] && mount -t tmpfs tmpfs "$d"; done
+  for d in /tmp /var/tmp /dev/shm /run/lock; do
+    if [ -d "$d" ]; then mount -t tmpfs tmpfs "$d" || { echo "cannot isolate $d" >&2; exit 1; }; fi
+  done
   exec setpriv --reuid=nobody --regid=nogroup --clear-groups -- "$@"' sh "$bin" "${args[@]}"
 if [ -n "$out" ]; then
   mkdir -p "$(dirname "$out")"
