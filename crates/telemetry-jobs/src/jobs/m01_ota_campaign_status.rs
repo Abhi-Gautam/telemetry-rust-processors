@@ -20,7 +20,11 @@ impl Job for M01 {
     }
 
     fn run(&self, events: &[Event]) -> Vec<Row> {
-        let ota = dedupe(of_type(events, &["ota_status"]));
+        // Spark's final inner join on campaign_id drops events without one.
+        let ota: Vec<&Event> = dedupe(of_type(events, &["ota_status"]))
+            .into_iter()
+            .filter(|e| e.payload.campaign_id.is_some())
+            .collect();
         let key = |e: &Event| (e.vehicle_id.clone(), e.payload.campaign_id.clone());
         let mut completions: BTreeMap<_, BTreeSet<&str>> = BTreeMap::new();
         for e in &ota {
@@ -71,6 +75,13 @@ mod tests {
     fn redelivered_completion_counts_once() {
         let events = vec![ota("e1", 0, 1, "started"), ota("e2", 9, 2, "succeeded"), ota("e2", 9, 2, "succeeded")];
         assert_eq!(JOB.run(&events)[0]["completions"], 1);
+    }
+
+    #[test]
+    fn events_without_campaign_are_dropped() {
+        let mut orphan = ota("e9", 5, 1, "started");
+        orphan.payload.campaign_id = None;
+        assert!(JOB.run(&[orphan]).is_empty());
     }
 
     #[test]
