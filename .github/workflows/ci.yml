@@ -52,6 +52,18 @@ jobs:
           if [ -n "$bad" ]; then
             echo "::error::port PRs may only add or change crates/telemetry-jobs/src/jobs/<id>_<name>.rs"; echo "$bad"; exit 1
           fi
+      # Build before any expected output (Spark checkout, base reference, git history) exists on the runner.
+      - name: Remove expected outputs, harness and git history from the candidate before building it
+        run: |
+          jq -e . candidate/reference/REFERENCE.json > "$RUNNER_TEMP/REFERENCE.json"
+          (cd candidate/reference/expected && find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$RUNNER_TEMP/vendored-expected.sha256"
+          rm -rf candidate/reference/expected candidate/harness candidate/.git
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+      - name: Build the replay binary from the candidate
+        working-directory: candidate
+        run: cargo build --release --locked -p replay
       - name: Check out the harness from the base commit
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -61,8 +73,8 @@ jobs:
       - name: Validate the reference pin
         id: ref
         run: |
-          repo=$(jq -r .repo candidate/reference/REFERENCE.json)
-          sha=$(jq -r .sha candidate/reference/REFERENCE.json)
+          repo=$(jq -r .repo "$RUNNER_TEMP/REFERENCE.json")
+          sha=$(jq -r .sha "$RUNNER_TEMP/REFERENCE.json")
           [ "$repo" = "Abhi-Gautam/telemetry-spark-legacy" ] || { echo "::error::unexpected reference repo: $repo"; exit 1; }
           [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::reference sha must be a full 40-character commit id"; exit 1; }
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
@@ -81,18 +93,11 @@ jobs:
       - name: Vendored reference matches the Spark repo; judge with the Spark copy
         run: |
           diff -r spark-reference/fixtures candidate/reference/fixtures
-          diff -r spark-reference/expected candidate/reference/expected
+          (cd spark-reference/expected && find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$RUNNER_TEMP/spark-expected.sha256"
+          diff "$RUNNER_TEMP/spark-expected.sha256" "$RUNNER_TEMP/vendored-expected.sha256"
           rm -rf trusted/reference/fixtures trusted/reference/expected
           cp -r spark-reference/fixtures spark-reference/expected trusted/reference/
-          cp candidate/reference/REFERENCE.json trusted/reference/REFERENCE.json
-      - name: Remove expected outputs and harness from the candidate before building it
-        run: rm -rf candidate/reference/expected candidate/harness
-      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
-        with:
-          toolchain: ${{ env.RUST_TOOLCHAIN }}
-      - name: Build the replay binary from the candidate
-        working-directory: candidate
-        run: cargo build --release --locked -p replay
+          cp "$RUNNER_TEMP/REFERENCE.json" trusted/reference/REFERENCE.json
       - name: Sandbox the binary (no network, no access to the workspace)
         run: |
           install -m 755 candidate/.github/scripts/replay-sandboxed.sh "$RUNNER_TEMP/replay-sandboxed"
@@ -139,7 +144,7 @@ jobs:
           tool: cargo-audit@0.23.0,cargo-deny@0.22.2
       - name: No cargo source or build overrides
         run: |
-          if ls .cargo/config .cargo/config.toml 2>/dev/null; then
+          if [ -e .cargo/config ] || [ -e .cargo/config.toml ]; then
             echo "::error::.cargo/config overrides are not allowed"; exit 1
           fi
       - name: RustSec advisories
