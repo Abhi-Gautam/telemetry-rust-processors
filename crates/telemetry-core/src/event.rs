@@ -19,6 +19,11 @@ impl Event {
             .unwrap_or_else(|| panic!("bad event_time {:?} on {}", self.event_time, self.event_id))
     }
 
+    /// Like [`Event::ts`] but `None` for an unparseable time, which Spark's `unix_timestamp` maps to null.
+    pub fn ts_opt(&self) -> Option<i64> {
+        parse_utc(&self.event_time)
+    }
+
     /// UTC calendar day of the event, `yyyy-MM-dd`.
     pub fn day(&self) -> &str {
         &self.event_time[..10]
@@ -76,7 +81,28 @@ pub fn parse_utc(s: &str) -> Option<i64> {
     let n = |r: std::ops::Range<usize>| s.get(r)?.parse::<i64>().ok();
     let (y, m, d) = (n(0..4)?, n(5..7)?, n(8..10)?);
     let (hh, mm, ss) = (n(11..13)?, n(14..16)?, n(17..19)?);
-    if !(1..=12).contains(&m) || !(1..=31).contains(&d) || hh > 23 || mm > 59 || ss > 59 {
+    let leap = (y % 4 == 0 && y % 100 != 0) || y % 400 == 0;
+    let month_days = [
+        31,
+        if leap { 29 } else { 28 },
+        31,
+        30,
+        31,
+        30,
+        31,
+        31,
+        30,
+        31,
+        30,
+        31,
+    ];
+    if !(1..=12).contains(&m)
+        || d < 1
+        || d > month_days[(m - 1) as usize]
+        || hh > 23
+        || mm > 59
+        || ss > 59
+    {
         return None;
     }
     // days from civil (Howard Hinnant)
@@ -98,5 +124,8 @@ mod tests {
         assert_eq!(parse_utc("2026-11-02T08:00:00Z"), Some(1_793_606_400));
         assert_eq!(parse_utc("2024-02-29T23:59:59Z"), Some(1_709_251_199));
         assert_eq!(parse_utc("2026-11-02 08:00:00"), None);
+        assert_eq!(parse_utc("2026-02-30T00:00:00Z"), None);
+        assert_eq!(parse_utc("2025-02-29T00:00:00Z"), None);
+        assert_eq!(parse_utc("2026-04-31T00:00:00Z"), None);
     }
 }

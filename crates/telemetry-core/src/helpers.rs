@@ -30,6 +30,10 @@ pub fn dedupe<'a>(events: impl IntoIterator<Item = &'a Event>) -> Vec<&'a Event>
 }
 
 /// Latest event per key by (event time, producer seq), like `Common.latestBy`. Arrival order never wins.
+/// An unparseable event time ranks below every valid one (Spark orders null last in `desc`).
+/// Exact (time, seq) ties between distinct events break on the larger `event_id`, so the result never
+/// depends on arrival order. The producer contract makes `seq` unique per vehicle, and Spark's
+/// `row_number` result for such ties is unspecified, so the reference has no such case.
 pub fn latest_by<'a, K: Ord>(
     events: impl IntoIterator<Item = &'a Event>,
     key: impl Fn(&Event) -> K,
@@ -38,7 +42,8 @@ pub fn latest_by<'a, K: Ord>(
     for e in events {
         let k = key(e);
         match out.get(&k) {
-            Some(cur) if (cur.ts(), cur.seq) >= (e.ts(), e.seq) => {}
+            Some(cur)
+                if (cur.ts_opt(), cur.seq, &cur.event_id) >= (e.ts_opt(), e.seq, &e.event_id) => {}
             _ => {
                 out.insert(k, e);
             }
@@ -77,6 +82,26 @@ pub fn round_half_up(v: f64, dp: u32) -> f64 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn exact_ties_do_not_depend_on_arrival() {
+        let ev = |id: &str| -> Event {
+            serde_json::from_value(
+                serde_json::json!({"event_id": id, "vehicle_id": "V", "event_type": "t",
+                "event_time": "2026-11-02T08:00:00Z", "seq": 1}),
+            )
+            .unwrap()
+        };
+        let (a, b) = (ev("a"), ev("b"));
+        assert_eq!(
+            latest_by([&a, &b], |e| e.vehicle_id.clone())["V"].event_id,
+            "b"
+        );
+        assert_eq!(
+            latest_by([&b, &a], |e| e.vehicle_id.clone())["V"].event_id,
+            "b"
+        );
+    }
 
     #[test]
     fn rounds_half_up_like_spark() {
