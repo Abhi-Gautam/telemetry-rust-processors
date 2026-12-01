@@ -6,9 +6,23 @@ use telemetry_core::{
     dedupe, event::parse_utc, latest_by, of_type, round_half_up, row, Consumer, Event, Job, Row,
 };
 
-/// Days since the epoch for a `yyyy-MM-dd` prefix, or None when it is not a valid date (Spark `to_date` -> null).
+/// Days since the epoch for a date string, following Spark `to_date` (non-ANSI): surrounding whitespace is
+/// trimmed, `yyyy`, `yyyy-[m]m` and `yyyy-[m]m-[d]d` are accepted, and anything after the date must start with
+/// ' ' or 'T'. Everything else is None (Spark null).
 fn epoch_day(s: &str) -> Option<i64> {
-    parse_utc(&format!("{}T00:00:00Z", s.get(..10)?)).map(|t| t.div_euclid(86_400))
+    let s = s.trim();
+    let date = s.split([' ', 'T']).next()?;
+    let parts: Vec<&str> = date.split('-').collect();
+    let num = |p: &str, len: std::ops::RangeInclusive<usize>| -> Option<u32> {
+        (len.contains(&p.len()) && p.bytes().all(|b| b.is_ascii_digit())).then(|| p.parse().ok())?
+    };
+    let (y, m, d) = match parts.as_slice() {
+        [y] => (num(y, 4..=4)?, 1, 1),
+        [y, m] => (num(y, 4..=4)?, num(m, 1..=2)?, 1),
+        [y, m, d] => (num(y, 4..=4)?, num(m, 1..=2)?, num(d, 1..=2)?),
+        _ => return None,
+    };
+    parse_utc(&format!("{y:04}-{m:02}-{d:02}T00:00:00Z")).map(|t| t.div_euclid(86_400))
 }
 
 pub struct H06;
@@ -32,7 +46,8 @@ impl Job for H06 {
         latest_by(readings, |e: &Event| e.vehicle_id.clone())
             .into_values()
             .map(|e| {
-                let age_days = epoch_day(&e.event_time)
+                let event_date = e.event_time.get(..10).unwrap_or(&e.event_time);
+                let age_days = epoch_day(event_date)
                     .zip(e.payload.in_service_date.as_deref().and_then(epoch_day))
                     .map(|(at, since)| (at - since) as f64);
                 let km_part = e.payload.odometer_km.unwrap_or_default() / 160000.0;
@@ -46,5 +61,22 @@ impl Job for H06 {
                 }
             })
             .collect()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::epoch_day;
+
+    #[test]
+    fn epoch_day_follows_spark_to_date() {
+        assert_eq!(epoch_day("1970-01-02"), Some(1));
+        assert_eq!(epoch_day("  1970-01-02 "), Some(1));
+        assert_eq!(epoch_day("1970-1-2"), Some(1));
+        assert_eq!(epoch_day("1970-01-02T10:00:00Z"), Some(1));
+        assert_eq!(epoch_day("1970-01-02 junk"), Some(1));
+        assert_eq!(epoch_day("1970-01-02junk"), None);
+        assert_eq!(epoch_day("1970-02-30"), None);
+        assert_eq!(epoch_day("not-a-date"), None);
     }
 }
