@@ -19,6 +19,8 @@ pub async fn connect(bootstrap: &str) -> Result<Client> {
 
 /// Upper bound on records read per cycle; a larger topic fails the cycle instead of exhausting memory.
 const MAX_RECORDS: usize = 1_000_000;
+/// Upper bound on value bytes read per cycle.
+const MAX_READ_BYTES: usize = 256 * 1024 * 1024;
 /// Records are produced in batches below this many value bytes, well under the broker's message size limit.
 const MAX_BATCH_BYTES: usize = 512 * 1024;
 
@@ -40,6 +42,7 @@ pub async fn read_bounded(client: &Client, topic: &str) -> Result<Vec<Vec<u8>>> 
         .map(|t| t.partitions.into_iter().collect())
         .unwrap_or_default();
     let mut out = Vec::new();
+    let mut bytes = 0usize;
     for p in partitions {
         let pc = client
             .partition_client(topic, p, UnknownTopicHandling::Retry)
@@ -54,14 +57,17 @@ pub async fn read_bounded(client: &Client, topic: &str) -> Result<Vec<Vec<u8>>> 
                     break;
                 }
                 offset = r.offset + 1;
-                out.extend(r.record.value);
+                if let Some(v) = r.record.value {
+                    bytes += v.len();
+                    out.push(v);
+                }
+                if out.len() > MAX_RECORDS || bytes > MAX_READ_BYTES {
+                    bail!("{topic} holds more than {MAX_RECORDS} records or {MAX_READ_BYTES} bytes; refusing to buffer them in one cycle");
+                }
             }
             // Nothing below `end` was returned (e.g. only transaction markers remain): the range is done.
             if offset == start {
                 break;
-            }
-            if out.len() > MAX_RECORDS {
-                bail!("{topic} holds more than {MAX_RECORDS} records; refusing to buffer them in one cycle");
             }
         }
     }
