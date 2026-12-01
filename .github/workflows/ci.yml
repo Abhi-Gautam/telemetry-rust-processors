@@ -104,7 +104,11 @@ jobs:
           cp "$RUNNER_TEMP/REFERENCE.json" trusted/reference/REFERENCE.json
       - name: Sandbox the binary (no network, no access to the workspace)
         run: |
-          install -m 755 trusted/.github/scripts/replay-sandboxed.sh "$RUNNER_TEMP/replay-sandboxed"
+          # A base that predates the wrapper (first sync from main) has none; port PRs cannot change the
+          # candidate's copy (see the port-lane step above), so it is the same maintainer-controlled file.
+          wrapper=trusted/.github/scripts/replay-sandboxed.sh
+          [ -f "$wrapper" ] || wrapper=candidate/.github/scripts/replay-sandboxed.sh
+          install -m 755 "$wrapper" "$RUNNER_TEMP/replay-sandboxed"
           sudo install -d -m 755 /opt/replay-sandbox
           sudo install -m 755 candidate/target/release/replay /opt/replay-sandbox/replay
           chmod 700 "$GITHUB_WORKSPACE"
