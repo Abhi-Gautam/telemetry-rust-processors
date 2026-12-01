@@ -103,11 +103,15 @@ jobs:
           cp -r spark-reference/fixtures spark-reference/expected trusted/reference/
           cp "$RUNNER_TEMP/REFERENCE.json" trusted/reference/REFERENCE.json
       - name: Sandbox the binary (no network, no access to the workspace)
+        env:
+          MAIN_SYNC: ${{ github.event_name == 'pull_request' && github.head_ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository }}
         run: |
-          # A base that predates the wrapper (first sync from main) has none; port PRs cannot change the
-          # candidate's copy (see the port-lane step above), so it is the same maintainer-controlled file.
+          # Only a maintainer sync from this repo's main may bring its own wrapper, and only to a base
+          # that predates it. Every other run uses the base commit's copy.
           wrapper=trusted/.github/scripts/replay-sandboxed.sh
-          [ -f "$wrapper" ] || wrapper=candidate/.github/scripts/replay-sandboxed.sh
+          if [ ! -f "$wrapper" ] && [ "$MAIN_SYNC" = true ]; then
+            wrapper=candidate/.github/scripts/replay-sandboxed.sh
+          fi
           install -m 755 "$wrapper" "$RUNNER_TEMP/replay-sandboxed"
           sudo install -d -m 755 /opt/replay-sandbox
           sudo install -m 755 candidate/target/release/replay /opt/replay-sandbox/replay
