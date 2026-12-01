@@ -1,0 +1,8 @@
+{"event_id": "h05-e0001", "event_time": "2026-11-02T08:00:00Z", "event_type": "maintenance", "payload": {"last_service_km": 20000.0, "odometer_km": 40500.0}, "seq": 1, "vehicle_id": "SYN-H05-V001"}
+{"event_id": "h05-e0002", "event_time": "2026-11-02T08:50:00Z", "event_type": "maintenance", "payload": {"last_service_km": 20000.0, "odometer_km": 41000.0}, "seq": 2, "vehicle_id": "SYN-H05-V001"}
+{"event_id": "h05-e0003", "event_time": "2026-11-02T08:00:00Z", "event_type": "maintenance", "payload": {"last_service_km": 20000.0, "odometer_km": 39000.0}, "seq": 1, "vehicle_id": "SYN-H05-V002"}
+{"event_id": "h05-e0004", "event_time": "2026-11-02T08:50:00Z", "event_type": "maintenance", "payload": {"last_service_km": 20000.0, "odometer_km": 39500.0}, "seq": 2, "vehicle_id": "SYN-H05-V002"}
+{"event_id": "h05-e0005", "event_time": "2026-11-02T08:00:00Z", "event_type": "maintenance", "payload": {"last_service_km": 20000.0, "odometer_km": 38000.0}, "seq": 1, "vehicle_id": "SYN-H05-V003"}
+{"event_id": "h05-e0006", "event_time": "2026-11-02T08:50:00Z", "event_type": "maintenance", "payload": {"last_service_km": 20000.0, "odometer_km": 38500.0}, "seq": 2, "vehicle_id": "SYN-H05-V003"}
+{"event_id": "h05-e0007", "event_time": "2026-11-02T08:00:00Z", "event_type": "maintenance", "payload": {"last_service_km": 0.0, "odometer_km": 11500.0}, "seq": 1, "vehicle_id": "SYN-H05-V004"}
+{"event_id": "h05-e0008", "event_time": "2026-11-02T08:50:00Z", "event_type": "maintenance", "payload": {"last_service_km": 0.0, "odometer_km": 12000.0}, "seq": 2, "vehicle_id": "SYN-H05-V004"}

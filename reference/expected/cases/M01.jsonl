@@ -1,0 +1,9 @@
+{"vehicle_id":"SYN-M01-V001","campaign_id":"ota-42","status":"succeeded","status_time":"2026-11-02T08:09:00Z","completions":1}
+{"vehicle_id":"SYN-M01-V001","campaign_id":"ota-43","status":"started","status_time":"2026-11-02T08:20:00Z","completions":0}
+{"vehicle_id":"SYN-M01-V002","campaign_id":"ota-42","status":"failed","status_time":"2026-11-02T08:07:00Z","completions":0}
+{"vehicle_id":"SYN-M01-V003","campaign_id":"ota-42","status":"failed","status_time":"2026-11-02T08:28:00Z","completions":0}
+{"vehicle_id":"SYN-M01-V004","campaign_id":"ota-42","status":"succeeded","status_time":"2026-11-02T08:25:00Z","completions":1}
+{"vehicle_id":"SYN-M01-V005","campaign_id":"ota-42","status":"failed","status_time":"2026-11-02T08:16:00Z","completions":0}
+{"vehicle_id":"SYN-M01-V006","campaign_id":"ota-42","status":"failed","status_time":"2026-11-02T08:06:00Z","completions":0}
+{"vehicle_id":"SYN-M01-V007","campaign_id":"ota-42","status":"installing","status_time":"2026-11-02T08:09:00Z","completions":0}
+{"vehicle_id":"SYN-M01-V008","campaign_id":"ota-42","status":"succeeded","status_time":"2026-11-02T08:17:00Z","completions":1}

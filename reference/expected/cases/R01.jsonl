@@ -1,0 +1,6 @@
+{"campaign_id":"ota-40","reason":"checksum_mismatch","failures":2}
+{"campaign_id":"ota-40","reason":"download_timeout","failures":2}
+{"campaign_id":"ota-40","reason":"unknown","failures":2}
+{"campaign_id":"ota-41","reason":"install_rollback","failures":2}
+{"campaign_id":"ota-41","reason":"insufficient_battery","failures":2}
+{"campaign_id":"ota-41","reason":"unknown","failures":2}

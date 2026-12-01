@@ -1,0 +1,7 @@
+{"vehicle_id":"SYN-R02-V001","session_id":"chg-1001","energy_wh":3000.0,"energy_events":2}
+{"vehicle_id":"SYN-R02-V002","session_id":"chg-1002","energy_wh":7000.0,"energy_events":4}
+{"vehicle_id":"SYN-R02-V003","session_id":"chg-1003","energy_wh":10625.0,"energy_events":4}
+{"vehicle_id":"SYN-R02-V004","session_id":"chg-1004","energy_wh":2125.0,"energy_events":1}
+{"vehicle_id":"SYN-R02-V005","session_id":"chg-1005","energy_wh":4000.0,"energy_events":2}
+{"vehicle_id":"SYN-R02-V006","session_id":"chg-1006","energy_wh":4750.0,"energy_events":1}
+{"vehicle_id":"SYN-R02-V007","session_id":"chg-1007","energy_wh":6375.0,"energy_events":2}

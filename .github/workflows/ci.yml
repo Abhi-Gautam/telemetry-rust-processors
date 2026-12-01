@@ -1,0 +1,75 @@
+name: ci
+on:
+  push:
+    branches: [main, demo-ready, demo-owner-review]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  CARGO_TERM_COLOR: always
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: cargo test --workspace
+
+  parity:
+    name: parity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reference and harness are unchanged by this PR
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
+          if git diff --name-only FETCH_HEAD HEAD -- reference harness .github | grep .; then
+            echo "::error::reference/, harness/ and .github/ are maintainer-controlled"; exit 1
+          fi
+      - name: Read pinned reference SHA
+        id: ref
+        run: echo "sha=$(jq -r .sha reference/REFERENCE.json)" >> "$GITHUB_OUTPUT"
+      - name: Check out the Spark reference at the pinned SHA
+        uses: actions/checkout@v4
+        with:
+          repository: Abhi-Gautam/telemetry-spark-legacy
+          ref: ${{ steps.ref.outputs.sha }}
+          path: spark-reference
+      - name: Vendored reference matches the Spark repo
+        run: |
+          diff -r spark-reference/fixtures reference/fixtures
+          diff -r spark-reference/expected reference/expected
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release -p replay
+      - name: Replay every ported job against the reference
+        run: python3 harness/parity.py
+      - if: always()
+        run: cat reports/parity.md >> "$GITHUB_STEP_SUMMARY" || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: parity-report
+          path: reports/
+
+  security:
+    name: security
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-audit,cargo-deny
+      - name: RustSec advisories
+        run: cargo audit --deny warnings
+      - name: Licenses, bans and sources
+        run: cargo deny check licenses bans sources

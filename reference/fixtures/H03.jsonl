@@ -1,0 +1,7 @@
+{"event_id": "h03-e0001", "event_time": "2026-11-02T08:00:00Z", "event_type": "diagnostic", "payload": {"dtc_code": "P0A80", "payload_version": "v2"}, "seq": 1, "vehicle_id": "SYN-H03-V001"}
+{"event_id": "h03-e0002", "event_time": "2026-11-02T09:00:00Z", "event_type": "diagnostic", "payload": {"dtc_code": "P0A80", "payload_version": "v2"}, "seq": 2, "vehicle_id": "SYN-H03-V001"}
+{"event_id": "h03-e0003", "event_time": "2026-11-02T18:00:00Z", "event_type": "diagnostic", "payload": {"dtc_code": "P0A80", "payload_version": "v2"}, "seq": 3, "vehicle_id": "SYN-H03-V001"}
+{"event_id": "h03-e0004", "event_time": "2026-11-03T09:00:00Z", "event_type": "diagnostic", "payload": {"dtc_code": "P0A80", "payload_version": "v2"}, "seq": 4, "vehicle_id": "SYN-H03-V001"}
+{"event_id": "h03-e0005", "event_time": "2026-11-03T10:40:00Z", "event_type": "diagnostic", "payload": {"dtc_code": "P0A80", "payload_version": "v2"}, "seq": 5, "vehicle_id": "SYN-H03-V001"}
+{"event_id": "h03-e0006", "event_time": "2026-11-02T09:30:00Z", "event_type": "diagnostic", "payload": {"dtc_code": "U0100", "payload_version": "v2"}, "seq": 6, "vehicle_id": "SYN-H03-V001"}
+{"event_id": "h03-e0007", "event_time": "2026-11-02T08:10:00Z", "event_type": "diagnostic", "payload": {"dtc_code": "P0A80", "payload_version": "v2"}, "seq": 1, "vehicle_id": "SYN-H03-V002"}

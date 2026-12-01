@@ -1,0 +1,10 @@
+{"event_id": "r04-e0001", "event_time": "2026-11-02T08:00:00Z", "event_type": "charge_session", "payload": {"charger_type": "L2", "phase": "start", "session_id": "chg-4001"}, "seq": 1, "vehicle_id": "SYN-R04-V001"}
+{"event_id": "r04-e0002", "event_time": "2026-11-02T09:35:00Z", "event_type": "charge_session", "payload": {"phase": "stop", "session_id": "chg-4001"}, "seq": 2, "vehicle_id": "SYN-R04-V001"}
+{"event_id": "r04-e0003", "event_time": "2026-11-02T08:10:00Z", "event_type": "charge_session", "payload": {"charger_type": "dcfc", "phase": "start", "session_id": "chg-4002"}, "seq": 1, "vehicle_id": "SYN-R04-V002"}
+{"event_id": "r04-e0004", "event_time": "2026-11-02T08:12:00Z", "event_type": "charge_session", "payload": {"charger_type": "dcfc", "phase": "start", "session_id": "chg-4002"}, "seq": 2, "vehicle_id": "SYN-R04-V002"}
+{"event_id": "r04-e0005", "event_time": "2026-11-02T08:40:00Z", "event_type": "charge_session", "payload": {"phase": "stop", "session_id": "chg-4002"}, "seq": 3, "vehicle_id": "SYN-R04-V002"}
+{"event_id": "r04-e0006", "event_time": "2026-11-02T08:42:00Z", "event_type": "charge_session", "payload": {"phase": "stop", "session_id": "chg-4002"}, "seq": 4, "vehicle_id": "SYN-R04-V002"}
+{"event_id": "r04-e0007", "event_time": "2026-11-02T08:05:00Z", "event_type": "charge_session", "payload": {"charger_type": "L2", "phase": "start", "session_id": "chg-4003"}, "seq": 1, "vehicle_id": "SYN-R04-V003"}
+{"event_id": "r04-e0008", "event_time": "2026-11-02T08:50:00Z", "event_type": "charge_session", "payload": {"phase": "stop", "session_id": "chg-4004"}, "seq": 1, "vehicle_id": "SYN-R04-V004"}
+{"event_id": "r04-e0009", "event_time": "2026-11-02T09:00:00Z", "event_type": "charge_session", "payload": {"charger_type": "L2", "phase": "start", "session_id": "chg-4005"}, "seq": 1, "vehicle_id": "SYN-R04-V005"}
+{"event_id": "r04-e0010", "event_time": "2026-11-02T08:55:00Z", "event_type": "charge_session", "payload": {"phase": "stop", "session_id": "chg-4005"}, "seq": 2, "vehicle_id": "SYN-R04-V005"}

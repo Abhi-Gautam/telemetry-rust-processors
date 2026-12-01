@@ -1,0 +1,4 @@
+{"event_id":"h09-e0001","vehicle_id":"SYN-H09-V001","dtc":"P0A80","severity":"critical","source_version":"v1"}
+{"event_id":"h09-e0002","vehicle_id":"SYN-H09-V002","dtc":"B1000","severity":"low","source_version":"v1"}
+{"event_id":"h09-e0003","vehicle_id":"SYN-H09-V003","dtc":"C0035","severity":"unknown","source_version":"v1"}
+{"event_id":"h09-e0004","vehicle_id":"SYN-H09-V004","dtc":"U0100","severity":"high","source_version":"v2"}

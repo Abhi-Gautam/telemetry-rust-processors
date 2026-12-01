@@ -1,0 +1,13 @@
+{"event_id": "r10-e0001", "event_time": "2026-11-02T08:00:00Z", "event_type": "software_version", "payload": {"version": "2.3.9"}, "seq": 1, "vehicle_id": "SYN-R10-V001"}
+{"event_id": "r10-e0002", "event_time": "2026-11-02T09:01:00Z", "event_type": "software_version", "payload": {"version": "2.4.1"}, "seq": 2, "vehicle_id": "SYN-R10-V001"}
+{"event_id": "r10-e0003", "event_time": "2026-11-02T08:00:00Z", "event_type": "software_version", "payload": {"version": "2.3.9"}, "seq": 1, "vehicle_id": "SYN-R10-V002"}
+{"event_id": "r10-e0004", "event_time": "2026-11-02T09:02:00Z", "event_type": "software_version", "payload": {"version": "2.4.1"}, "seq": 2, "vehicle_id": "SYN-R10-V002"}
+{"event_id": "r10-e0005", "event_time": "2026-11-02T08:00:00Z", "event_type": "software_version", "payload": {"version": "2.3.9"}, "seq": 1, "vehicle_id": "SYN-R10-V003"}
+{"event_id": "r10-e0006", "event_time": "2026-11-02T09:03:00Z", "event_type": "software_version", "payload": {"version": "2.5.0"}, "seq": 2, "vehicle_id": "SYN-R10-V003"}
+{"event_id": "r10-e0007", "event_time": "2026-11-02T08:00:00Z", "event_type": "software_version", "payload": {"version": "2.3.9"}, "seq": 1, "vehicle_id": "SYN-R10-V004"}
+{"event_id": "r10-e0008", "event_time": "2026-11-02T09:04:00Z", "event_type": "software_version", "payload": {"version": "2.5.0"}, "seq": 2, "vehicle_id": "SYN-R10-V004"}
+{"event_id": "r10-e0009", "event_time": "2026-11-02T08:00:00Z", "event_type": "software_version", "payload": {"version": "2.3.9"}, "seq": 1, "vehicle_id": "SYN-R10-V005"}
+{"event_id": "r10-e0010", "event_time": "2026-11-02T09:05:00Z", "event_type": "software_version", "payload": {"version": "2.5.1"}, "seq": 2, "vehicle_id": "SYN-R10-V005"}
+{"event_id": "r10-e0011", "event_time": "2026-11-02T08:00:00Z", "event_type": "software_version", "payload": {"version": "2.3.9"}, "seq": 1, "vehicle_id": "SYN-R10-V006"}
+{"event_id": "r10-e0012", "event_time": "2026-11-02T09:06:00Z", "event_type": "software_version", "payload": {"version": "2.3.9"}, "seq": 2, "vehicle_id": "SYN-R10-V006"}
+{"event_id": "r10-e0013", "event_time": "2026-11-02T08:30:00Z", "event_type": "software_version", "payload": {"version": "2.2.0"}, "seq": 3, "vehicle_id": "SYN-R10-V001"}

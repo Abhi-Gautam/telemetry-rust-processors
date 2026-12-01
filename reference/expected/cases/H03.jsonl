@@ -1,0 +1,4 @@
+{"vehicle_id":"SYN-H03-V001","dtc_code":"P0A80","event_id":"h03-e0001","alert_time":"2026-11-02T08:00:00Z","suppressed_before":0}
+{"vehicle_id":"SYN-H03-V001","dtc_code":"P0A80","event_id":"h03-e0004","alert_time":"2026-11-03T09:00:00Z","suppressed_before":2}
+{"vehicle_id":"SYN-H03-V001","dtc_code":"U0100","event_id":"h03-e0006","alert_time":"2026-11-02T09:30:00Z","suppressed_before":0}
+{"vehicle_id":"SYN-H03-V002","dtc_code":"P0A80","event_id":"h03-e0007","alert_time":"2026-11-02T08:10:00Z","suppressed_before":0}

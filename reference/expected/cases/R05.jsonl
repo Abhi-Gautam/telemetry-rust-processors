@@ -1,0 +1,8 @@
+{"vehicle_id":"SYN-R05-V001","day":"2026-11-02","samples":4,"min_v":12.6,"max_v":13.1,"avg_v":12.83,"low_samples":0}
+{"vehicle_id":"SYN-R05-V001","day":"2026-11-03","samples":2,"min_v":12.3,"max_v":13.2,"avg_v":12.75,"low_samples":0}
+{"vehicle_id":"SYN-R05-V002","day":"2026-11-02","samples":4,"min_v":11.9,"max_v":13.1,"avg_v":12.6,"low_samples":0}
+{"vehicle_id":"SYN-R05-V002","day":"2026-11-03","samples":2,"min_v":11.7,"max_v":13.2,"avg_v":12.45,"low_samples":1}
+{"vehicle_id":"SYN-R05-V003","day":"2026-11-02","samples":4,"min_v":11.5,"max_v":12.5,"avg_v":12.1,"low_samples":1}
+{"vehicle_id":"SYN-R05-V003","day":"2026-11-03","samples":2,"min_v":11.5,"max_v":13.2,"avg_v":12.35,"low_samples":1}
+{"vehicle_id":"SYN-R05-V004","day":"2026-11-02","samples":4,"min_v":11.5,"max_v":12.9,"avg_v":12.28,"low_samples":1}
+{"vehicle_id":"SYN-R05-V004","day":"2026-11-03","samples":2,"min_v":11.7,"max_v":12.2,"avg_v":11.95,"low_samples":1}

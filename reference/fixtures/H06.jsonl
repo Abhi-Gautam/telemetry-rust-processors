@@ -1,0 +1,4 @@
+{"event_id": "h06-e0001", "event_time": "2026-11-02T11:20:00Z", "event_type": "battery_health", "payload": {"in_service_date": "2019-12-01", "odometer_km": 60000.0, "soh_pct": 81.0}, "seq": 1, "vehicle_id": "SYN-H06-V001"}
+{"event_id": "h06-e0002", "event_time": "2026-11-02T11:20:00Z", "event_type": "battery_health", "payload": {"in_service_date": "2024-06-01", "odometer_km": 150000.0, "soh_pct": 88.0}, "seq": 1, "vehicle_id": "SYN-H06-V002"}
+{"event_id": "h06-e0003", "event_time": "2026-11-02T11:20:00Z", "event_type": "battery_health", "payload": {"in_service_date": "2025-01-15", "odometer_km": 9000.0, "soh_pct": 97.0}, "seq": 1, "vehicle_id": "SYN-H06-V003"}
+{"event_id": "h06-e0004", "event_time": "2026-11-02T11:20:00Z", "event_type": "battery_health", "payload": {"in_service_date": "2018-10-01", "odometer_km": 120000.0, "soh_pct": 72.0}, "seq": 1, "vehicle_id": "SYN-H06-V004"}

@@ -1,0 +1,7 @@
+{"event_id":"r07-e0001","vehicle_id":"SYN-R07-V001","position":"FL","pressure_kpa":245.0}
+{"event_id":"r07-e0002","vehicle_id":"SYN-R07-V001","position":"FR","pressure_kpa":244.8}
+{"event_id":"r07-e0003","vehicle_id":"SYN-R07-V001","position":"RL","pressure_kpa":240.0}
+{"event_id":"r07-e0004","vehicle_id":"SYN-R07-V002","position":"RR","pressure_kpa":248.2}
+{"event_id":"r07-e0005","vehicle_id":"SYN-R07-V002","position":"FL","pressure_kpa":230.0}
+{"event_id":"r07-e0006","vehicle_id":"SYN-R07-V002","position":"FR","pressure_kpa":227.5}
+{"event_id":"r07-e0008","vehicle_id":"SYN-R07-V003","position":"RR","pressure_kpa":255.0}

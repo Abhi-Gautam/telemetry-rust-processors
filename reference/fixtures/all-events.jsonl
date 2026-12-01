@@ -1,0 +1,255 @@
+{"event_id": "m01-e0001", "event_time": "2026-11-02T08:00:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-42", "status": "started"}, "seq": 1, "vehicle_id": "SYN-M01-V001"}
+{"event_id": "m01-e0002", "event_time": "2026-11-02T08:05:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-42", "status": "installing"}, "seq": 2, "vehicle_id": "SYN-M01-V001"}
+{"event_id": "m01-e0003", "event_time": "2026-11-02T08:09:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-42", "status": "succeeded"}, "seq": 3, "vehicle_id": "SYN-M01-V001"}
+{"event_id": "m01-e0004", "event_time": "2026-11-02T08:01:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-42", "status": "started"}, "seq": 4, "vehicle_id": "SYN-M01-V001"}
+{"event_id": "m01-e0003", "event_time": "2026-11-02T08:09:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-42", "status": "succeeded"}, "seq": 3, "vehicle_id": "SYN-M01-V001"}
+{"event_id": "m01-e0005", "event_time": "2026-11-02T08:02:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-42", "status": "started"}, "seq": 1, "vehicle_id": "SYN-M01-V002"}
+{"event_id": "m01-e0006", "event_time": "2026-11-02T08:07:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-42", "failure_code": "E200", "status": "failed"}, "seq": 2, "vehicle_id": "SYN-M01-V002"}
+{"event_id": "m01-e0007", "event_time": "2026-11-02T08:20:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-43", "status": "started"}, "seq": 5, "vehicle_id": "SYN-M01-V001"}
+{"event_id": "m01-e0008", "event_time": "2026-11-02T08:24:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-42", "status": "started"}, "seq": 1, "vehicle_id": "SYN-M01-V003"}
+{"event_id": "m01-e0009", "event_time": "2026-11-02T08:28:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-42", "failure_code": "E100", "status": "failed"}, "seq": 2, "vehicle_id": "SYN-M01-V003"}
+{"event_id": "m01-e0010", "event_time": "2026-11-02T08:21:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-42", "status": "started"}, "seq": 1, "vehicle_id": "SYN-M01-V004"}
+{"event_id": "m01-e0011", "event_time": "2026-11-02T08:25:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-42", "failure_code": "E100", "status": "succeeded"}, "seq": 2, "vehicle_id": "SYN-M01-V004"}
+{"event_id": "m01-e0012", "event_time": "2026-11-02T08:12:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-42", "status": "started"}, "seq": 1, "vehicle_id": "SYN-M01-V005"}
+{"event_id": "m01-e0013", "event_time": "2026-11-02T08:16:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-42", "failure_code": "E100", "status": "failed"}, "seq": 2, "vehicle_id": "SYN-M01-V005"}
+{"event_id": "m01-e0014", "event_time": "2026-11-02T08:02:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-42", "status": "started"}, "seq": 1, "vehicle_id": "SYN-M01-V006"}
+{"event_id": "m01-e0015", "event_time": "2026-11-02T08:06:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-42", "failure_code": "E100", "status": "failed"}, "seq": 2, "vehicle_id": "SYN-M01-V006"}
+{"event_id": "m01-e0016", "event_time": "2026-11-02T08:05:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-42", "status": "started"}, "seq": 1, "vehicle_id": "SYN-M01-V007"}
+{"event_id": "m01-e0017", "event_time": "2026-11-02T08:09:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-42", "failure_code": "E100", "status": "installing"}, "seq": 2, "vehicle_id": "SYN-M01-V007"}
+{"event_id": "m01-e0018", "event_time": "2026-11-02T08:13:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-42", "status": "started"}, "seq": 1, "vehicle_id": "SYN-M01-V008"}
+{"event_id": "m01-e0019", "event_time": "2026-11-02T08:17:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-42", "failure_code": "E100", "status": "succeeded"}, "seq": 2, "vehicle_id": "SYN-M01-V008"}
+{"event_id": "r01-e0001", "event_time": "2026-11-02T08:01:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-41", "failure_code": "E200", "status": "failed"}, "seq": 1, "vehicle_id": "SYN-R01-V001"}
+{"event_id": "r01-e0002", "event_time": "2026-11-02T08:02:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-40", "failure_code": "E300", "status": "failed"}, "seq": 1, "vehicle_id": "SYN-R01-V002"}
+{"event_id": "r01-e0003", "event_time": "2026-11-02T08:03:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-41", "failure_code": "E400", "status": "failed"}, "seq": 1, "vehicle_id": "SYN-R01-V003"}
+{"event_id": "r01-e0003", "event_time": "2026-11-02T08:03:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-41", "failure_code": "E400", "status": "failed"}, "seq": 1, "vehicle_id": "SYN-R01-V003"}
+{"event_id": "r01-e0004", "event_time": "2026-11-02T08:04:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-40", "failure_code": "E999", "status": "failed"}, "seq": 1, "vehicle_id": "SYN-R01-V004"}
+{"event_id": "r01-e0005", "event_time": "2026-11-02T08:05:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-41", "status": "failed"}, "seq": 1, "vehicle_id": "SYN-R01-V005"}
+{"event_id": "r01-e0006", "event_time": "2026-11-02T08:06:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-40", "failure_code": "E100", "status": "failed"}, "seq": 1, "vehicle_id": "SYN-R01-V006"}
+{"event_id": "r01-e0007", "event_time": "2026-11-02T08:07:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-41", "failure_code": "E200", "status": "failed"}, "seq": 1, "vehicle_id": "SYN-R01-V007"}
+{"event_id": "r01-e0008", "event_time": "2026-11-02T08:08:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-40", "failure_code": "E300", "status": "failed"}, "seq": 1, "vehicle_id": "SYN-R01-V008"}
+{"event_id": "r01-e0009", "event_time": "2026-11-02T08:09:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-41", "failure_code": "E400", "status": "failed"}, "seq": 1, "vehicle_id": "SYN-R01-V009"}
+{"event_id": "r01-e0010", "event_time": "2026-11-02T08:10:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-40", "failure_code": "E999", "status": "failed"}, "seq": 1, "vehicle_id": "SYN-R01-V010"}
+{"event_id": "r01-e0011", "event_time": "2026-11-02T08:11:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-41", "status": "failed"}, "seq": 1, "vehicle_id": "SYN-R01-V011"}
+{"event_id": "r01-e0012", "event_time": "2026-11-02T08:12:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-40", "failure_code": "E100", "status": "failed"}, "seq": 1, "vehicle_id": "SYN-R01-V012"}
+{"event_id": "r01-e0013", "event_time": "2026-11-02T08:30:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-41", "status": "succeeded"}, "seq": 1, "vehicle_id": "SYN-R01-V020"}
+{"event_id": "r02-e0001", "event_time": "2026-11-02T08:00:00Z", "event_type": "charge_session", "payload": {"charger_type": "DC Fast", "phase": "start", "session_id": "chg-1001"}, "seq": 1, "vehicle_id": "SYN-R02-V001"}
+{"event_id": "r02-e0002", "event_time": "2026-11-02T08:10:00Z", "event_type": "charge_session", "payload": {"energy_wh": 1000.0, "phase": "energy", "session_id": "chg-1001"}, "seq": 2, "vehicle_id": "SYN-R02-V001"}
+{"event_id": "r02-e0003", "event_time": "2026-11-02T08:20:00Z", "event_type": "charge_session", "payload": {"energy_wh": 2000.0, "phase": "energy", "session_id": "chg-1001"}, "seq": 3, "vehicle_id": "SYN-R02-V001"}
+{"event_id": "r02-e0003", "event_time": "2026-11-02T08:20:00Z", "event_type": "charge_session", "payload": {"energy_wh": 2000.0, "phase": "energy", "session_id": "chg-1001"}, "seq": 3, "vehicle_id": "SYN-R02-V001"}
+{"event_id": "r02-e0004", "event_time": "2026-11-02T08:25:00Z", "event_type": "charge_session", "payload": {"phase": "stop", "session_id": "chg-1001"}, "seq": 4, "vehicle_id": "SYN-R02-V001"}
+{"event_id": "r02-e0005", "event_time": "2026-11-02T08:00:00Z", "event_type": "charge_session", "payload": {"energy_wh": 2000.0, "phase": "energy", "session_id": "chg-1002"}, "seq": 1, "vehicle_id": "SYN-R02-V002"}
+{"event_id": "r02-e0006", "event_time": "2026-11-02T08:05:00Z", "event_type": "charge_session", "payload": {"energy_wh": 1375.0, "phase": "energy", "session_id": "chg-1002"}, "seq": 2, "vehicle_id": "SYN-R02-V002"}
+{"event_id": "r02-e0007", "event_time": "2026-11-02T08:10:00Z", "event_type": "charge_session", "payload": {"energy_wh": 1250.0, "phase": "energy", "session_id": "chg-1002"}, "seq": 3, "vehicle_id": "SYN-R02-V002"}
+{"event_id": "r02-e0008", "event_time": "2026-11-02T08:15:00Z", "event_type": "charge_session", "payload": {"energy_wh": 2375.0, "phase": "energy", "session_id": "chg-1002"}, "seq": 4, "vehicle_id": "SYN-R02-V002"}
+{"event_id": "r02-e0009", "event_time": "2026-11-02T08:00:00Z", "event_type": "charge_session", "payload": {"energy_wh": 1250.0, "phase": "energy", "session_id": "chg-1003"}, "seq": 1, "vehicle_id": "SYN-R02-V003"}
+{"event_id": "r02-e0010", "event_time": "2026-11-02T08:05:00Z", "event_type": "charge_session", "payload": {"energy_wh": 4875.0, "phase": "energy", "session_id": "chg-1003"}, "seq": 2, "vehicle_id": "SYN-R02-V003"}
+{"event_id": "r02-e0011", "event_time": "2026-11-02T08:10:00Z", "event_type": "charge_session", "payload": {"energy_wh": 875.0, "phase": "energy", "session_id": "chg-1003"}, "seq": 3, "vehicle_id": "SYN-R02-V003"}
+{"event_id": "r02-e0012", "event_time": "2026-11-02T08:15:00Z", "event_type": "charge_session", "payload": {"energy_wh": 3625.0, "phase": "energy", "session_id": "chg-1003"}, "seq": 4, "vehicle_id": "SYN-R02-V003"}
+{"event_id": "r02-e0013", "event_time": "2026-11-02T08:00:00Z", "event_type": "charge_session", "payload": {"energy_wh": 2125.0, "phase": "energy", "session_id": "chg-1004"}, "seq": 1, "vehicle_id": "SYN-R02-V004"}
+{"event_id": "r02-e0014", "event_time": "2026-11-02T08:00:00Z", "event_type": "charge_session", "payload": {"energy_wh": 500.0, "phase": "energy", "session_id": "chg-1005"}, "seq": 1, "vehicle_id": "SYN-R02-V005"}
+{"event_id": "r02-e0015", "event_time": "2026-11-02T08:05:00Z", "event_type": "charge_session", "payload": {"energy_wh": 3500.0, "phase": "energy", "session_id": "chg-1005"}, "seq": 2, "vehicle_id": "SYN-R02-V005"}
+{"event_id": "r02-e0016", "event_time": "2026-11-02T08:00:00Z", "event_type": "charge_session", "payload": {"energy_wh": 4750.0, "phase": "energy", "session_id": "chg-1006"}, "seq": 1, "vehicle_id": "SYN-R02-V006"}
+{"event_id": "r02-e0017", "event_time": "2026-11-02T08:00:00Z", "event_type": "charge_session", "payload": {"energy_wh": 4875.0, "phase": "energy", "session_id": "chg-1007"}, "seq": 1, "vehicle_id": "SYN-R02-V007"}
+{"event_id": "r02-e0018", "event_time": "2026-11-02T08:05:00Z", "event_type": "charge_session", "payload": {"energy_wh": 1500.0, "phase": "energy", "session_id": "chg-1007"}, "seq": 2, "vehicle_id": "SYN-R02-V007"}
+{"event_id": "r03-e0001", "event_time": "2026-11-02T08:01:00Z", "event_type": "charge_session", "payload": {"charger_type": "DC Fast", "phase": "start", "session_id": "chg-3001"}, "seq": 1, "vehicle_id": "SYN-R03-V001"}
+{"event_id": "r03-e0002", "event_time": "2026-11-02T08:02:00Z", "event_type": "charge_session", "payload": {"charger_type": "dcfc", "phase": "start", "session_id": "chg-3002"}, "seq": 1, "vehicle_id": "SYN-R03-V002"}
+{"event_id": "r03-e0002", "event_time": "2026-11-02T08:02:00Z", "event_type": "charge_session", "payload": {"charger_type": "dcfc", "phase": "start", "session_id": "chg-3002"}, "seq": 1, "vehicle_id": "SYN-R03-V002"}
+{"event_id": "r03-e0003", "event_time": "2026-11-02T08:03:00Z", "event_type": "charge_session", "payload": {"charger_type": "CCS1", "phase": "start", "session_id": "chg-3003"}, "seq": 1, "vehicle_id": "SYN-R03-V003"}
+{"event_id": "r03-e0004", "event_time": "2026-11-02T08:04:00Z", "event_type": "charge_session", "payload": {"charger_type": "L2", "phase": "start", "session_id": "chg-3004"}, "seq": 1, "vehicle_id": "SYN-R03-V004"}
+{"event_id": "r03-e0005", "event_time": "2026-11-02T08:05:00Z", "event_type": "charge_session", "payload": {"charger_type": "level 2", "phase": "start", "session_id": "chg-3005"}, "seq": 1, "vehicle_id": "SYN-R03-V005"}
+{"event_id": "r03-e0006", "event_time": "2026-11-02T08:06:00Z", "event_type": "charge_session", "payload": {"charger_type": "Level2 ", "phase": "start", "session_id": "chg-3006"}, "seq": 1, "vehicle_id": "SYN-R03-V006"}
+{"event_id": "r03-e0007", "event_time": "2026-11-02T08:07:00Z", "event_type": "charge_session", "payload": {"charger_type": "J1772", "phase": "start", "session_id": "chg-3007"}, "seq": 1, "vehicle_id": "SYN-R03-V007"}
+{"event_id": "r03-e0008", "event_time": "2026-11-02T08:08:00Z", "event_type": "charge_session", "payload": {"charger_type": "NACS", "phase": "start", "session_id": "chg-3008"}, "seq": 1, "vehicle_id": "SYN-R03-V008"}
+{"event_id": "r03-e0009", "event_time": "2026-11-02T08:09:00Z", "event_type": "charge_session", "payload": {"charger_type": "supercharger", "phase": "start", "session_id": "chg-3009"}, "seq": 1, "vehicle_id": "SYN-R03-V009"}
+{"event_id": "r03-e0010", "event_time": "2026-11-02T08:10:00Z", "event_type": "charge_session", "payload": {"charger_type": "120V", "phase": "start", "session_id": "chg-3010"}, "seq": 1, "vehicle_id": "SYN-R03-V010"}
+{"event_id": "r03-e0011", "event_time": "2026-11-02T08:11:00Z", "event_type": "charge_session", "payload": {"charger_type": "wall outlet", "phase": "start", "session_id": "chg-3011"}, "seq": 1, "vehicle_id": "SYN-R03-V011"}
+{"event_id": "r03-e0012", "event_time": "2026-11-02T08:12:00Z", "event_type": "charge_session", "payload": {"charger_type": "mystery-plug", "phase": "start", "session_id": "chg-3012"}, "seq": 1, "vehicle_id": "SYN-R03-V012"}
+{"event_id": "r04-e0001", "event_time": "2026-11-02T08:00:00Z", "event_type": "charge_session", "payload": {"charger_type": "L2", "phase": "start", "session_id": "chg-4001"}, "seq": 1, "vehicle_id": "SYN-R04-V001"}
+{"event_id": "r04-e0002", "event_time": "2026-11-02T09:35:00Z", "event_type": "charge_session", "payload": {"phase": "stop", "session_id": "chg-4001"}, "seq": 2, "vehicle_id": "SYN-R04-V001"}
+{"event_id": "r04-e0003", "event_time": "2026-11-02T08:10:00Z", "event_type": "charge_session", "payload": {"charger_type": "dcfc", "phase": "start", "session_id": "chg-4002"}, "seq": 1, "vehicle_id": "SYN-R04-V002"}
+{"event_id": "r04-e0004", "event_time": "2026-11-02T08:12:00Z", "event_type": "charge_session", "payload": {"charger_type": "dcfc", "phase": "start", "session_id": "chg-4002"}, "seq": 2, "vehicle_id": "SYN-R04-V002"}
+{"event_id": "r04-e0005", "event_time": "2026-11-02T08:40:00Z", "event_type": "charge_session", "payload": {"phase": "stop", "session_id": "chg-4002"}, "seq": 3, "vehicle_id": "SYN-R04-V002"}
+{"event_id": "r04-e0006", "event_time": "2026-11-02T08:42:00Z", "event_type": "charge_session", "payload": {"phase": "stop", "session_id": "chg-4002"}, "seq": 4, "vehicle_id": "SYN-R04-V002"}
+{"event_id": "r04-e0007", "event_time": "2026-11-02T08:05:00Z", "event_type": "charge_session", "payload": {"charger_type": "L2", "phase": "start", "session_id": "chg-4003"}, "seq": 1, "vehicle_id": "SYN-R04-V003"}
+{"event_id": "r04-e0008", "event_time": "2026-11-02T08:50:00Z", "event_type": "charge_session", "payload": {"phase": "stop", "session_id": "chg-4004"}, "seq": 1, "vehicle_id": "SYN-R04-V004"}
+{"event_id": "r04-e0009", "event_time": "2026-11-02T09:00:00Z", "event_type": "charge_session", "payload": {"charger_type": "L2", "phase": "start", "session_id": "chg-4005"}, "seq": 1, "vehicle_id": "SYN-R04-V005"}
+{"event_id": "r04-e0010", "event_time": "2026-11-02T08:55:00Z", "event_type": "charge_session", "payload": {"phase": "stop", "session_id": "chg-4005"}, "seq": 2, "vehicle_id": "SYN-R04-V005"}
+{"event_id": "r05-e0001", "event_time": "2026-11-02T08:01:00Z", "event_type": "battery_12v", "payload": {"voltage": 12.9}, "seq": 1, "vehicle_id": "SYN-R05-V001"}
+{"event_id": "r05-e0002", "event_time": "2026-11-02T13:01:00Z", "event_type": "battery_12v", "payload": {"voltage": 12.6}, "seq": 2, "vehicle_id": "SYN-R05-V001"}
+{"event_id": "r05-e0003", "event_time": "2026-11-02T18:01:00Z", "event_type": "battery_12v", "payload": {"voltage": 13.1}, "seq": 3, "vehicle_id": "SYN-R05-V001"}
+{"event_id": "r05-e0003", "event_time": "2026-11-02T18:01:00Z", "event_type": "battery_12v", "payload": {"voltage": 13.1}, "seq": 3, "vehicle_id": "SYN-R05-V001"}
+{"event_id": "r05-e0004", "event_time": "2026-11-02T23:01:00Z", "event_type": "battery_12v", "payload": {"voltage": 12.7}, "seq": 4, "vehicle_id": "SYN-R05-V001"}
+{"event_id": "r05-e0005", "event_time": "2026-11-03T04:01:00Z", "event_type": "battery_12v", "payload": {"voltage": 13.2}, "seq": 5, "vehicle_id": "SYN-R05-V001"}
+{"event_id": "r05-e0006", "event_time": "2026-11-03T09:01:00Z", "event_type": "battery_12v", "payload": {"voltage": 12.3}, "seq": 6, "vehicle_id": "SYN-R05-V001"}
+{"event_id": "r05-e0007", "event_time": "2026-11-02T08:02:00Z", "event_type": "battery_12v", "payload": {"voltage": 12.5}, "seq": 1, "vehicle_id": "SYN-R05-V002"}
+{"event_id": "r05-e0008", "event_time": "2026-11-02T13:02:00Z", "event_type": "battery_12v", "payload": {"voltage": 13.1}, "seq": 2, "vehicle_id": "SYN-R05-V002"}
+{"event_id": "r05-e0009", "event_time": "2026-11-02T18:02:00Z", "event_type": "battery_12v", "payload": {"voltage": 11.9}, "seq": 3, "vehicle_id": "SYN-R05-V002"}
+{"event_id": "r05-e0010", "event_time": "2026-11-02T23:02:00Z", "event_type": "battery_12v", "payload": {"voltage": 12.9}, "seq": 4, "vehicle_id": "SYN-R05-V002"}
+{"event_id": "r05-e0011", "event_time": "2026-11-03T04:02:00Z", "event_type": "battery_12v", "payload": {"voltage": 11.7}, "seq": 5, "vehicle_id": "SYN-R05-V002"}
+{"event_id": "r05-e0012", "event_time": "2026-11-03T09:02:00Z", "event_type": "battery_12v", "payload": {"voltage": 13.2}, "seq": 6, "vehicle_id": "SYN-R05-V002"}
+{"event_id": "r05-e0013", "event_time": "2026-11-02T08:03:00Z", "event_type": "battery_12v", "payload": {"voltage": 12.4}, "seq": 1, "vehicle_id": "SYN-R05-V003"}
+{"event_id": "r05-e0014", "event_time": "2026-11-02T13:03:00Z", "event_type": "battery_12v", "payload": {"voltage": 12.5}, "seq": 2, "vehicle_id": "SYN-R05-V003"}
+{"event_id": "r05-e0015", "event_time": "2026-11-02T18:03:00Z", "event_type": "battery_12v", "payload": {"voltage": 12.0}, "seq": 3, "vehicle_id": "SYN-R05-V003"}
+{"event_id": "r05-e0016", "event_time": "2026-11-02T23:03:00Z", "event_type": "battery_12v", "payload": {"voltage": 11.5}, "seq": 4, "vehicle_id": "SYN-R05-V003"}
+{"event_id": "r05-e0017", "event_time": "2026-11-03T04:03:00Z", "event_type": "battery_12v", "payload": {"voltage": 13.2}, "seq": 5, "vehicle_id": "SYN-R05-V003"}
+{"event_id": "r05-e0018", "event_time": "2026-11-03T09:03:00Z", "event_type": "battery_12v", "payload": {"voltage": 11.5}, "seq": 6, "vehicle_id": "SYN-R05-V003"}
+{"event_id": "r05-e0019", "event_time": "2026-11-02T08:04:00Z", "event_type": "battery_12v", "payload": {"voltage": 12.3}, "seq": 1, "vehicle_id": "SYN-R05-V004"}
+{"event_id": "r05-e0020", "event_time": "2026-11-02T13:04:00Z", "event_type": "battery_12v", "payload": {"voltage": 11.5}, "seq": 2, "vehicle_id": "SYN-R05-V004"}
+{"event_id": "r05-e0021", "event_time": "2026-11-02T18:04:00Z", "event_type": "battery_12v", "payload": {"voltage": 12.4}, "seq": 3, "vehicle_id": "SYN-R05-V004"}
+{"event_id": "r05-e0022", "event_time": "2026-11-02T23:04:00Z", "event_type": "battery_12v", "payload": {"voltage": 12.9}, "seq": 4, "vehicle_id": "SYN-R05-V004"}
+{"event_id": "r05-e0023", "event_time": "2026-11-03T04:04:00Z", "event_type": "battery_12v", "payload": {"voltage": 11.7}, "seq": 5, "vehicle_id": "SYN-R05-V004"}
+{"event_id": "r05-e0024", "event_time": "2026-11-03T09:04:00Z", "event_type": "battery_12v", "payload": {"voltage": 12.2}, "seq": 6, "vehicle_id": "SYN-R05-V004"}
+{"event_id": "r06-e0001", "event_time": "2026-11-02T08:00:00Z", "event_type": "odometer", "payload": {"odometer_km": 1000.0, "trip_id": "trip-601"}, "seq": 1, "vehicle_id": "SYN-R06-V001"}
+{"event_id": "r06-e0002", "event_time": "2026-11-02T08:10:00Z", "event_type": "odometer", "payload": {"odometer_km": 1004.5, "trip_id": "trip-601"}, "seq": 2, "vehicle_id": "SYN-R06-V001"}
+{"event_id": "r06-e0003", "event_time": "2026-11-02T08:20:00Z", "event_type": "odometer", "payload": {"odometer_km": 1010.25, "trip_id": "trip-601"}, "seq": 3, "vehicle_id": "SYN-R06-V001"}
+{"event_id": "r06-e0004", "event_time": "2026-11-02T08:30:00Z", "event_type": "odometer", "payload": {"odometer_km": 1009.0, "trip_id": "trip-601"}, "seq": 4, "vehicle_id": "SYN-R06-V001"}
+{"event_id": "r06-e0005", "event_time": "2026-11-02T08:40:00Z", "event_type": "odometer", "payload": {"odometer_km": 1015.0, "trip_id": "trip-601"}, "seq": 5, "vehicle_id": "SYN-R06-V001"}
+{"event_id": "r06-e0006", "event_time": "2026-11-02T08:15:00Z", "event_type": "odometer", "payload": {"odometer_km": 1007.0, "trip_id": "trip-601"}, "seq": 6, "vehicle_id": "SYN-R06-V001"}
+{"event_id": "r06-e0007", "event_time": "2026-11-02T08:00:00Z", "event_type": "odometer", "payload": {"odometer_km": 6419.5, "trip_id": "trip-602"}, "seq": 1, "vehicle_id": "SYN-R06-V002"}
+{"event_id": "r06-e0008", "event_time": "2026-11-02T08:07:00Z", "event_type": "odometer", "payload": {"odometer_km": 6421.5, "trip_id": "trip-602"}, "seq": 2, "vehicle_id": "SYN-R06-V002"}
+{"event_id": "r06-e0009", "event_time": "2026-11-02T08:14:00Z", "event_type": "odometer", "payload": {"odometer_km": 6425.25, "trip_id": "trip-602"}, "seq": 3, "vehicle_id": "SYN-R06-V002"}
+{"event_id": "r06-e0010", "event_time": "2026-11-02T08:21:00Z", "event_type": "odometer", "payload": {"odometer_km": 6425.5, "trip_id": "trip-602"}, "seq": 4, "vehicle_id": "SYN-R06-V002"}
+{"event_id": "r06-e0011", "event_time": "2026-11-02T08:00:00Z", "event_type": "odometer", "payload": {"odometer_km": 5847.5, "trip_id": "trip-603"}, "seq": 1, "vehicle_id": "SYN-R06-V003"}
+{"event_id": "r06-e0012", "event_time": "2026-11-02T08:07:00Z", "event_type": "odometer", "payload": {"odometer_km": 5852.25, "trip_id": "trip-603"}, "seq": 2, "vehicle_id": "SYN-R06-V003"}
+{"event_id": "r06-e0013", "event_time": "2026-11-02T08:14:00Z", "event_type": "odometer", "payload": {"odometer_km": 5855.0, "trip_id": "trip-603"}, "seq": 3, "vehicle_id": "SYN-R06-V003"}
+{"event_id": "r06-e0014", "event_time": "2026-11-02T08:21:00Z", "event_type": "odometer", "payload": {"odometer_km": 5860.5, "trip_id": "trip-603"}, "seq": 4, "vehicle_id": "SYN-R06-V003"}
+{"event_id": "r06-e0015", "event_time": "2026-11-02T08:00:00Z", "event_type": "odometer", "payload": {"odometer_km": 5008.25, "trip_id": "trip-604"}, "seq": 1, "vehicle_id": "SYN-R06-V004"}
+{"event_id": "r06-e0016", "event_time": "2026-11-02T08:07:00Z", "event_type": "odometer", "payload": {"odometer_km": 5010.0, "trip_id": "trip-604"}, "seq": 2, "vehicle_id": "SYN-R06-V004"}
+{"event_id": "r06-e0017", "event_time": "2026-11-02T08:14:00Z", "event_type": "odometer", "payload": {"odometer_km": 5017.25, "trip_id": "trip-604"}, "seq": 3, "vehicle_id": "SYN-R06-V004"}
+{"event_id": "r06-e0018", "event_time": "2026-11-02T08:21:00Z", "event_type": "odometer", "payload": {"odometer_km": 5021.5, "trip_id": "trip-604"}, "seq": 4, "vehicle_id": "SYN-R06-V004"}
+{"event_id": "r06-e0019", "event_time": "2026-11-02T08:00:00Z", "event_type": "odometer", "payload": {"odometer_km": 8667.25, "trip_id": "trip-605"}, "seq": 1, "vehicle_id": "SYN-R06-V005"}
+{"event_id": "r06-e0020", "event_time": "2026-11-02T08:07:00Z", "event_type": "odometer", "payload": {"odometer_km": 8669.75, "trip_id": "trip-605"}, "seq": 2, "vehicle_id": "SYN-R06-V005"}
+{"event_id": "r06-e0021", "event_time": "2026-11-02T08:14:00Z", "event_type": "odometer", "payload": {"odometer_km": 8675.0, "trip_id": "trip-605"}, "seq": 3, "vehicle_id": "SYN-R06-V005"}
+{"event_id": "r06-e0022", "event_time": "2026-11-02T08:21:00Z", "event_type": "odometer", "payload": {"odometer_km": 8676.25, "trip_id": "trip-605"}, "seq": 4, "vehicle_id": "SYN-R06-V005"}
+{"event_id": "r07-e0001", "event_time": "2026-11-02T08:01:00Z", "event_type": "tire_pressure", "payload": {"position": "FL", "unit": "kPa", "value": 245.0}, "seq": 1, "vehicle_id": "SYN-R07-V001"}
+{"event_id": "r07-e0002", "event_time": "2026-11-02T08:02:00Z", "event_type": "tire_pressure", "payload": {"position": "FR", "unit": "psi", "value": 35.5}, "seq": 2, "vehicle_id": "SYN-R07-V001"}
+{"event_id": "r07-e0002", "event_time": "2026-11-02T08:02:00Z", "event_type": "tire_pressure", "payload": {"position": "FR", "unit": "psi", "value": 35.5}, "seq": 2, "vehicle_id": "SYN-R07-V001"}
+{"event_id": "r07-e0003", "event_time": "2026-11-02T08:03:00Z", "event_type": "tire_pressure", "payload": {"position": "RL", "unit": "bar", "value": 2.4}, "seq": 3, "vehicle_id": "SYN-R07-V001"}
+{"event_id": "r07-e0004", "event_time": "2026-11-02T08:04:00Z", "event_type": "tire_pressure", "payload": {"position": "RR", "unit": "PSI", "value": 36.0}, "seq": 1, "vehicle_id": "SYN-R07-V002"}
+{"event_id": "r07-e0005", "event_time": "2026-11-02T08:05:00Z", "event_type": "tire_pressure", "payload": {"position": "FL", "unit": "kpa", "value": 230.0}, "seq": 2, "vehicle_id": "SYN-R07-V002"}
+{"event_id": "r07-e0006", "event_time": "2026-11-02T08:06:00Z", "event_type": "tire_pressure", "payload": {"position": "FR", "unit": "psi", "value": 33.0}, "seq": 3, "vehicle_id": "SYN-R07-V002"}
+{"event_id": "r07-e0007", "event_time": "2026-11-02T08:07:00Z", "event_type": "tire_pressure", "payload": {"position": "RL", "unit": "inHg", "value": 41.0}, "seq": 4, "vehicle_id": "SYN-R07-V002"}
+{"event_id": "r07-e0008", "event_time": "2026-11-02T08:08:00Z", "event_type": "tire_pressure", "payload": {"position": "RR", "unit": "bar", "value": 2.55}, "seq": 1, "vehicle_id": "SYN-R07-V003"}
+{"event_id": "r08-e0001", "event_time": "2026-11-02T08:03:00Z", "event_type": "diagnostic", "payload": {"dtc_code": "P0A80", "payload_version": "v2"}, "seq": 1, "vehicle_id": "SYN-R08-V001"}
+{"event_id": "r08-e0002", "event_time": "2026-11-02T08:06:00Z", "event_type": "diagnostic", "payload": {"dtc_code": "P0AFA", "payload_version": "v2"}, "seq": 1, "vehicle_id": "SYN-R08-V002"}
+{"event_id": "r08-e0003", "event_time": "2026-11-02T08:09:00Z", "event_type": "diagnostic", "payload": {"dtc_code": "U0100", "payload_version": "v2"}, "seq": 1, "vehicle_id": "SYN-R08-V003"}
+{"event_id": "r08-e0004", "event_time": "2026-11-02T08:12:00Z", "event_type": "diagnostic", "payload": {"dtc_code": "B1000", "payload_version": "v2"}, "seq": 1, "vehicle_id": "SYN-R08-V004"}
+{"event_id": "r08-e0005", "event_time": "2026-11-02T08:15:00Z", "event_type": "diagnostic", "payload": {"dtc_code": "C0035", "payload_version": "v2"}, "seq": 1, "vehicle_id": "SYN-R08-V005"}
+{"event_id": "r08-e0006", "event_time": "2026-11-02T08:18:00Z", "event_type": "diagnostic", "payload": {"dtc_code": "P0420", "payload_version": "v2"}, "seq": 1, "vehicle_id": "SYN-R08-V006"}
+{"event_id": "r08-e0007", "event_time": "2026-11-02T08:21:00Z", "event_type": "diagnostic", "payload": {"dtc_code": "P0A80", "payload_version": "v2"}, "seq": 1, "vehicle_id": "SYN-R08-V007"}
+{"event_id": "r09-e0001", "event_time": "2026-11-02T08:01:00Z", "event_type": "heartbeat", "payload": {}, "seq": 1, "vehicle_id": "SYN-R09-V001"}
+{"event_id": "r09-e0002", "event_time": "2026-11-02T08:18:00Z", "event_type": "heartbeat", "payload": {}, "seq": 2, "vehicle_id": "SYN-R09-V001"}
+{"event_id": "r09-e0003", "event_time": "2026-11-02T08:35:00Z", "event_type": "heartbeat", "payload": {}, "seq": 3, "vehicle_id": "SYN-R09-V001"}
+{"event_id": "r09-e0004", "event_time": "2026-11-02T08:52:00Z", "event_type": "heartbeat", "payload": {}, "seq": 4, "vehicle_id": "SYN-R09-V001"}
+{"event_id": "r09-e0005", "event_time": "2026-11-02T09:09:00Z", "event_type": "heartbeat", "payload": {}, "seq": 5, "vehicle_id": "SYN-R09-V001"}
+{"event_id": "r09-e0005", "event_time": "2026-11-02T09:09:00Z", "event_type": "heartbeat", "payload": {}, "seq": 5, "vehicle_id": "SYN-R09-V001"}
+{"event_id": "r09-e0006", "event_time": "2026-11-02T09:26:00Z", "event_type": "heartbeat", "payload": {}, "seq": 6, "vehicle_id": "SYN-R09-V001"}
+{"event_id": "r09-e0007", "event_time": "2026-11-02T09:43:00Z", "event_type": "heartbeat", "payload": {}, "seq": 7, "vehicle_id": "SYN-R09-V001"}
+{"event_id": "r09-e0008", "event_time": "2026-11-02T10:00:00Z", "event_type": "heartbeat", "payload": {}, "seq": 8, "vehicle_id": "SYN-R09-V001"}
+{"event_id": "r09-e0009", "event_time": "2026-11-02T10:17:00Z", "event_type": "heartbeat", "payload": {}, "seq": 9, "vehicle_id": "SYN-R09-V001"}
+{"event_id": "r09-e0010", "event_time": "2026-11-02T10:34:00Z", "event_type": "heartbeat", "payload": {}, "seq": 10, "vehicle_id": "SYN-R09-V001"}
+{"event_id": "r09-e0011", "event_time": "2026-11-02T08:02:00Z", "event_type": "heartbeat", "payload": {}, "seq": 1, "vehicle_id": "SYN-R09-V002"}
+{"event_id": "r09-e0012", "event_time": "2026-11-02T08:19:00Z", "event_type": "heartbeat", "payload": {}, "seq": 2, "vehicle_id": "SYN-R09-V002"}
+{"event_id": "r09-e0013", "event_time": "2026-11-02T08:36:00Z", "event_type": "heartbeat", "payload": {}, "seq": 3, "vehicle_id": "SYN-R09-V002"}
+{"event_id": "r09-e0014", "event_time": "2026-11-02T08:53:00Z", "event_type": "heartbeat", "payload": {}, "seq": 4, "vehicle_id": "SYN-R09-V002"}
+{"event_id": "r09-e0015", "event_time": "2026-11-02T09:10:00Z", "event_type": "heartbeat", "payload": {}, "seq": 5, "vehicle_id": "SYN-R09-V002"}
+{"event_id": "r09-e0015", "event_time": "2026-11-02T09:10:00Z", "event_type": "heartbeat", "payload": {}, "seq": 5, "vehicle_id": "SYN-R09-V002"}
+{"event_id": "r09-e0016", "event_time": "2026-11-02T09:27:00Z", "event_type": "heartbeat", "payload": {}, "seq": 6, "vehicle_id": "SYN-R09-V002"}
+{"event_id": "r09-e0017", "event_time": "2026-11-02T09:44:00Z", "event_type": "heartbeat", "payload": {}, "seq": 7, "vehicle_id": "SYN-R09-V002"}
+{"event_id": "r09-e0018", "event_time": "2026-11-02T10:01:00Z", "event_type": "heartbeat", "payload": {}, "seq": 8, "vehicle_id": "SYN-R09-V002"}
+{"event_id": "r09-e0019", "event_time": "2026-11-02T10:18:00Z", "event_type": "heartbeat", "payload": {}, "seq": 9, "vehicle_id": "SYN-R09-V002"}
+{"event_id": "r09-e0020", "event_time": "2026-11-02T10:35:00Z", "event_type": "heartbeat", "payload": {}, "seq": 10, "vehicle_id": "SYN-R09-V002"}
+{"event_id": "r09-e0021", "event_time": "2026-11-02T08:03:00Z", "event_type": "heartbeat", "payload": {}, "seq": 1, "vehicle_id": "SYN-R09-V003"}
+{"event_id": "r09-e0022", "event_time": "2026-11-02T08:20:00Z", "event_type": "heartbeat", "payload": {}, "seq": 2, "vehicle_id": "SYN-R09-V003"}
+{"event_id": "r09-e0023", "event_time": "2026-11-02T08:37:00Z", "event_type": "heartbeat", "payload": {}, "seq": 3, "vehicle_id": "SYN-R09-V003"}
+{"event_id": "r09-e0024", "event_time": "2026-11-02T08:54:00Z", "event_type": "heartbeat", "payload": {}, "seq": 4, "vehicle_id": "SYN-R09-V003"}
+{"event_id": "r09-e0025", "event_time": "2026-11-02T09:11:00Z", "event_type": "heartbeat", "payload": {}, "seq": 5, "vehicle_id": "SYN-R09-V003"}
+{"event_id": "r09-e0025", "event_time": "2026-11-02T09:11:00Z", "event_type": "heartbeat", "payload": {}, "seq": 5, "vehicle_id": "SYN-R09-V003"}
+{"event_id": "r09-e0026", "event_time": "2026-11-02T09:28:00Z", "event_type": "heartbeat", "payload": {}, "seq": 6, "vehicle_id": "SYN-R09-V003"}
+{"event_id": "r09-e0027", "event_time": "2026-11-02T09:45:00Z", "event_type": "heartbeat", "payload": {}, "seq": 7, "vehicle_id": "SYN-R09-V003"}
+{"event_id": "r09-e0028", "event_time": "2026-11-02T10:02:00Z", "event_type": "heartbeat", "payload": {}, "seq": 8, "vehicle_id": "SYN-R09-V003"}
+{"event_id": "r09-e0029", "event_time": "2026-11-02T10:19:00Z", "event_type": "heartbeat", "payload": {}, "seq": 9, "vehicle_id": "SYN-R09-V003"}
+{"event_id": "r09-e0030", "event_time": "2026-11-02T10:36:00Z", "event_type": "heartbeat", "payload": {}, "seq": 10, "vehicle_id": "SYN-R09-V003"}
+{"event_id": "r10-e0001", "event_time": "2026-11-02T08:00:00Z", "event_type": "software_version", "payload": {"version": "2.3.9"}, "seq": 1, "vehicle_id": "SYN-R10-V001"}
+{"event_id": "r10-e0002", "event_time": "2026-11-02T09:01:00Z", "event_type": "software_version", "payload": {"version": "2.4.1"}, "seq": 2, "vehicle_id": "SYN-R10-V001"}
+{"event_id": "r10-e0003", "event_time": "2026-11-02T08:00:00Z", "event_type": "software_version", "payload": {"version": "2.3.9"}, "seq": 1, "vehicle_id": "SYN-R10-V002"}
+{"event_id": "r10-e0004", "event_time": "2026-11-02T09:02:00Z", "event_type": "software_version", "payload": {"version": "2.4.1"}, "seq": 2, "vehicle_id": "SYN-R10-V002"}
+{"event_id": "r10-e0005", "event_time": "2026-11-02T08:00:00Z", "event_type": "software_version", "payload": {"version": "2.3.9"}, "seq": 1, "vehicle_id": "SYN-R10-V003"}
+{"event_id": "r10-e0006", "event_time": "2026-11-02T09:03:00Z", "event_type": "software_version", "payload": {"version": "2.5.0"}, "seq": 2, "vehicle_id": "SYN-R10-V003"}
+{"event_id": "r10-e0007", "event_time": "2026-11-02T08:00:00Z", "event_type": "software_version", "payload": {"version": "2.3.9"}, "seq": 1, "vehicle_id": "SYN-R10-V004"}
+{"event_id": "r10-e0008", "event_time": "2026-11-02T09:04:00Z", "event_type": "software_version", "payload": {"version": "2.5.0"}, "seq": 2, "vehicle_id": "SYN-R10-V004"}
+{"event_id": "r10-e0009", "event_time": "2026-11-02T08:00:00Z", "event_type": "software_version", "payload": {"version": "2.3.9"}, "seq": 1, "vehicle_id": "SYN-R10-V005"}
+{"event_id": "r10-e0010", "event_time": "2026-11-02T09:05:00Z", "event_type": "software_version", "payload": {"version": "2.5.1"}, "seq": 2, "vehicle_id": "SYN-R10-V005"}
+{"event_id": "r10-e0011", "event_time": "2026-11-02T08:00:00Z", "event_type": "software_version", "payload": {"version": "2.3.9"}, "seq": 1, "vehicle_id": "SYN-R10-V006"}
+{"event_id": "r10-e0012", "event_time": "2026-11-02T09:06:00Z", "event_type": "software_version", "payload": {"version": "2.3.9"}, "seq": 2, "vehicle_id": "SYN-R10-V006"}
+{"event_id": "r10-e0013", "event_time": "2026-11-02T08:30:00Z", "event_type": "software_version", "payload": {"version": "2.2.0"}, "seq": 3, "vehicle_id": "SYN-R10-V001"}
+{"event_id": "h01-e0001", "event_time": "2026-11-02T08:00:00Z", "event_type": "ota_status", "payload": {"attempt_id": "att-1", "campaign_id": "ota-77", "status": "started"}, "seq": 1, "vehicle_id": "SYN-H01-V001"}
+{"event_id": "h01-e0002", "event_time": "2026-11-02T08:06:00Z", "event_type": "ota_status", "payload": {"attempt_id": "att-1", "campaign_id": "ota-77", "failure_code": "E300", "status": "failed"}, "seq": 2, "vehicle_id": "SYN-H01-V001"}
+{"event_id": "h01-e0003", "event_time": "2026-11-02T08:30:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-77", "status": "started"}, "seq": 3, "vehicle_id": "SYN-H01-V001"}
+{"event_id": "h01-e0004", "event_time": "2026-11-02T08:38:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-77", "status": "succeeded"}, "seq": 4, "vehicle_id": "SYN-H01-V001"}
+{"event_id": "h01-e0005", "event_time": "2026-11-02T08:03:00Z", "event_type": "ota_status", "payload": {"attempt_id": "att-9", "campaign_id": "ota-77", "status": "started"}, "seq": 1, "vehicle_id": "SYN-H01-V002"}
+{"event_id": "h01-e0006", "event_time": "2026-11-02T08:09:00Z", "event_type": "ota_status", "payload": {"attempt_id": "att-9", "campaign_id": "ota-77", "status": "succeeded"}, "seq": 2, "vehicle_id": "SYN-H01-V002"}
+{"event_id": "h02-e0001", "event_time": "2026-11-02T08:00:00Z", "event_type": "battery_health", "payload": {"in_service_date": "2023-03-01", "odometer_km": 40000.0, "soh_pct": 95.0}, "seq": 1, "vehicle_id": "SYN-H02-V001"}
+{"event_id": "h02-e0002", "event_time": "2026-11-02T09:40:00Z", "event_type": "battery_health", "payload": {"in_service_date": "2023-03-01", "odometer_km": 52000.0, "soh_pct": 92.0}, "seq": 2, "vehicle_id": "SYN-H02-V001"}
+{"event_id": "h02-e0003", "event_time": "2026-11-02T08:00:00Z", "event_type": "battery_health", "payload": {"in_service_date": "2023-03-01", "odometer_km": 40000.0, "soh_pct": 73.0}, "seq": 1, "vehicle_id": "SYN-H02-V002"}
+{"event_id": "h02-e0004", "event_time": "2026-11-02T09:40:00Z", "event_type": "battery_health", "payload": {"in_service_date": "2023-03-01", "odometer_km": 52000.0, "soh_pct": 70.0}, "seq": 2, "vehicle_id": "SYN-H02-V002"}
+{"event_id": "h02-e0005", "event_time": "2026-11-02T08:00:00Z", "event_type": "battery_health", "payload": {"in_service_date": "2023-03-01", "odometer_km": 40000.0, "soh_pct": 72.9}, "seq": 1, "vehicle_id": "SYN-H02-V003"}
+{"event_id": "h02-e0006", "event_time": "2026-11-02T09:40:00Z", "event_type": "battery_health", "payload": {"in_service_date": "2023-03-01", "odometer_km": 52000.0, "soh_pct": 69.9}, "seq": 2, "vehicle_id": "SYN-H02-V003"}
+{"event_id": "h02-e0007", "event_time": "2026-11-02T08:00:00Z", "event_type": "battery_health", "payload": {"in_service_date": "2023-03-01", "odometer_km": 40000.0, "soh_pct": 77.2}, "seq": 1, "vehicle_id": "SYN-H02-V004"}
+{"event_id": "h02-e0008", "event_time": "2026-11-02T09:40:00Z", "event_type": "battery_health", "payload": {"in_service_date": "2023-03-01", "odometer_km": 52000.0, "soh_pct": 74.2}, "seq": 2, "vehicle_id": "SYN-H02-V004"}
+{"event_id": "h02-e0009", "event_time": "2026-11-02T08:00:00Z", "event_type": "battery_health", "payload": {"in_service_date": "2023-03-01", "odometer_km": 40000.0, "soh_pct": 68.5}, "seq": 1, "vehicle_id": "SYN-H02-V005"}
+{"event_id": "h02-e0010", "event_time": "2026-11-02T09:40:00Z", "event_type": "battery_health", "payload": {"in_service_date": "2023-03-01", "odometer_km": 52000.0, "soh_pct": 65.5}, "seq": 2, "vehicle_id": "SYN-H02-V005"}
+{"event_id": "h03-e0001", "event_time": "2026-11-02T08:00:00Z", "event_type": "diagnostic", "payload": {"dtc_code": "P0A80", "payload_version": "v2"}, "seq": 1, "vehicle_id": "SYN-H03-V001"}
+{"event_id": "h03-e0002", "event_time": "2026-11-02T09:00:00Z", "event_type": "diagnostic", "payload": {"dtc_code": "P0A80", "payload_version": "v2"}, "seq": 2, "vehicle_id": "SYN-H03-V001"}
+{"event_id": "h03-e0003", "event_time": "2026-11-02T18:00:00Z", "event_type": "diagnostic", "payload": {"dtc_code": "P0A80", "payload_version": "v2"}, "seq": 3, "vehicle_id": "SYN-H03-V001"}
+{"event_id": "h03-e0004", "event_time": "2026-11-03T09:00:00Z", "event_type": "diagnostic", "payload": {"dtc_code": "P0A80", "payload_version": "v2"}, "seq": 4, "vehicle_id": "SYN-H03-V001"}
+{"event_id": "h03-e0005", "event_time": "2026-11-03T10:40:00Z", "event_type": "diagnostic", "payload": {"dtc_code": "P0A80", "payload_version": "v2"}, "seq": 5, "vehicle_id": "SYN-H03-V001"}
+{"event_id": "h03-e0006", "event_time": "2026-11-02T09:30:00Z", "event_type": "diagnostic", "payload": {"dtc_code": "U0100", "payload_version": "v2"}, "seq": 6, "vehicle_id": "SYN-H03-V001"}
+{"event_id": "h03-e0007", "event_time": "2026-11-02T08:10:00Z", "event_type": "diagnostic", "payload": {"dtc_code": "P0A80", "payload_version": "v2"}, "seq": 1, "vehicle_id": "SYN-H03-V002"}
+{"event_id": "h04-e0001", "event_time": "2026-11-02T08:01:00Z", "event_type": "charge_session", "payload": {"ambient_temp_c": -25.0, "charger_type": "dcfc", "phase": "start", "session_id": "chg-h401"}, "seq": 1, "vehicle_id": "SYN-H04-V001"}
+{"event_id": "h04-e0002", "event_time": "2026-11-02T08:02:00Z", "event_type": "charge_session", "payload": {"ambient_temp_c": -10.0, "charger_type": "L2", "phase": "start", "session_id": "chg-h402"}, "seq": 1, "vehicle_id": "SYN-H04-V002"}
+{"event_id": "h04-e0003", "event_time": "2026-11-02T08:03:00Z", "event_type": "charge_session", "payload": {"ambient_temp_c": -9.5, "charger_type": "dcfc", "phase": "start", "session_id": "chg-h403"}, "seq": 1, "vehicle_id": "SYN-H04-V003"}
+{"event_id": "h04-e0004", "event_time": "2026-11-02T08:04:00Z", "event_type": "charge_session", "payload": {"ambient_temp_c": 4.0, "charger_type": "L2", "phase": "start", "session_id": "chg-h404"}, "seq": 1, "vehicle_id": "SYN-H04-V004"}
+{"event_id": "h04-e0005", "event_time": "2026-11-02T08:05:00Z", "event_type": "charge_session", "payload": {"ambient_temp_c": -18.0, "charger_type": "dcfc", "phase": "start", "session_id": "chg-h405"}, "seq": 1, "vehicle_id": "SYN-H04-V005"}
+{"event_id": "h05-e0001", "event_time": "2026-11-02T08:00:00Z", "event_type": "maintenance", "payload": {"last_service_km": 20000.0, "odometer_km": 40500.0}, "seq": 1, "vehicle_id": "SYN-H05-V001"}
+{"event_id": "h05-e0002", "event_time": "2026-11-02T08:50:00Z", "event_type": "maintenance", "payload": {"last_service_km": 20000.0, "odometer_km": 41000.0}, "seq": 2, "vehicle_id": "SYN-H05-V001"}
+{"event_id": "h05-e0003", "event_time": "2026-11-02T08:00:00Z", "event_type": "maintenance", "payload": {"last_service_km": 20000.0, "odometer_km": 39000.0}, "seq": 1, "vehicle_id": "SYN-H05-V002"}
+{"event_id": "h05-e0004", "event_time": "2026-11-02T08:50:00Z", "event_type": "maintenance", "payload": {"last_service_km": 20000.0, "odometer_km": 39500.0}, "seq": 2, "vehicle_id": "SYN-H05-V002"}
+{"event_id": "h05-e0005", "event_time": "2026-11-02T08:00:00Z", "event_type": "maintenance", "payload": {"last_service_km": 20000.0, "odometer_km": 38000.0}, "seq": 1, "vehicle_id": "SYN-H05-V003"}
+{"event_id": "h05-e0006", "event_time": "2026-11-02T08:50:00Z", "event_type": "maintenance", "payload": {"last_service_km": 20000.0, "odometer_km": 38500.0}, "seq": 2, "vehicle_id": "SYN-H05-V003"}
+{"event_id": "h05-e0007", "event_time": "2026-11-02T08:00:00Z", "event_type": "maintenance", "payload": {"last_service_km": 0.0, "odometer_km": 11500.0}, "seq": 1, "vehicle_id": "SYN-H05-V004"}
+{"event_id": "h05-e0008", "event_time": "2026-11-02T08:50:00Z", "event_type": "maintenance", "payload": {"last_service_km": 0.0, "odometer_km": 12000.0}, "seq": 2, "vehicle_id": "SYN-H05-V004"}
+{"event_id": "h06-e0001", "event_time": "2026-11-02T11:20:00Z", "event_type": "battery_health", "payload": {"in_service_date": "2019-12-01", "odometer_km": 60000.0, "soh_pct": 81.0}, "seq": 1, "vehicle_id": "SYN-H06-V001"}
+{"event_id": "h06-e0002", "event_time": "2026-11-02T11:20:00Z", "event_type": "battery_health", "payload": {"in_service_date": "2024-06-01", "odometer_km": 150000.0, "soh_pct": 88.0}, "seq": 1, "vehicle_id": "SYN-H06-V002"}
+{"event_id": "h06-e0003", "event_time": "2026-11-02T11:20:00Z", "event_type": "battery_health", "payload": {"in_service_date": "2025-01-15", "odometer_km": 9000.0, "soh_pct": 97.0}, "seq": 1, "vehicle_id": "SYN-H06-V003"}
+{"event_id": "h06-e0004", "event_time": "2026-11-02T11:20:00Z", "event_type": "battery_health", "payload": {"in_service_date": "2018-10-01", "odometer_km": 120000.0, "soh_pct": 72.0}, "seq": 1, "vehicle_id": "SYN-H06-V004"}
+{"event_id": "h07-e0001", "event_time": "2026-11-02T08:10:00Z", "event_type": "location", "payload": {"lat": 37.5, "lon": -122.1}, "seq": 1, "vehicle_id": "SYN-H07-V001"}
+{"event_id": "h07-e0002", "event_time": "2026-11-02T08:20:00Z", "event_type": "location", "payload": {"lat": 37.2, "lon": -122.3}, "seq": 1, "vehicle_id": "SYN-H07-V002"}
+{"event_id": "h07-e0003", "event_time": "2026-11-02T08:30:00Z", "event_type": "location", "payload": {"lat": 37.5, "lon": -121.9}, "seq": 1, "vehicle_id": "SYN-H07-V003"}
+{"event_id": "h07-e0004", "event_time": "2026-11-02T08:40:00Z", "event_type": "location", "payload": {"lat": 37.2, "lon": -122.1}, "seq": 1, "vehicle_id": "SYN-H07-V004"}
+{"event_id": "h07-e0005", "event_time": "2026-11-02T08:50:00Z", "event_type": "location", "payload": {"lat": 37.5, "lon": -122.3}, "seq": 1, "vehicle_id": "SYN-H07-V005"}
+{"event_id": "h07-e0006", "event_time": "2026-11-02T09:00:00Z", "event_type": "location", "payload": {"lat": 47.6, "lon": -122.3}, "seq": 1, "vehicle_id": "SYN-H07-V006"}
+{"event_id": "h07-e0007", "event_time": "2026-11-02T09:10:00Z", "event_type": "location", "payload": {"lat": 47.6, "lon": -122.3}, "seq": 1, "vehicle_id": "SYN-H07-V007"}
+{"event_id": "h07-e0008", "event_time": "2026-11-02T09:20:00Z", "event_type": "location", "payload": {"lat": 47.6, "lon": -122.3}, "seq": 1, "vehicle_id": "SYN-H07-V008"}
+{"event_id": "h07-e0009", "event_time": "2026-11-03T09:00:00Z", "event_type": "location", "payload": {"lat": 37.25, "lon": -121.95}, "seq": 2, "vehicle_id": "SYN-H07-V001"}
+{"event_id": "h08-e0001", "event_time": "2026-11-02T08:00:00Z", "event_type": "software_version", "payload": {"version": "2.5.0"}, "seq": 1, "vehicle_id": "SYN-H08-V001"}
+{"event_id": "h08-e0002", "event_time": "2026-11-02T08:01:00Z", "event_type": "cohort", "payload": {"cohort": "employee"}, "seq": 2, "vehicle_id": "SYN-H08-V001"}
+{"event_id": "h08-e0003", "event_time": "2026-11-02T08:00:00Z", "event_type": "software_version", "payload": {"version": "2.5.0"}, "seq": 1, "vehicle_id": "SYN-H08-V002"}
+{"event_id": "h08-e0004", "event_time": "2026-11-02T08:01:00Z", "event_type": "cohort", "payload": {"cohort": "beta"}, "seq": 2, "vehicle_id": "SYN-H08-V002"}
+{"event_id": "h08-e0005", "event_time": "2026-11-02T08:00:00Z", "event_type": "software_version", "payload": {"version": "2.5.0"}, "seq": 1, "vehicle_id": "SYN-H08-V003"}
+{"event_id": "h08-e0006", "event_time": "2026-11-02T08:00:00Z", "event_type": "software_version", "payload": {"version": "2.5.0"}, "seq": 1, "vehicle_id": "SYN-H08-V004"}
+{"event_id": "h08-e0007", "event_time": "2026-11-02T08:01:00Z", "event_type": "cohort", "payload": {"cohort": "fleet"}, "seq": 2, "vehicle_id": "SYN-H08-V004"}
+{"event_id": "h08-e0008", "event_time": "2026-11-02T08:00:00Z", "event_type": "software_version", "payload": {"version": "2.5.0"}, "seq": 1, "vehicle_id": "SYN-H08-V005"}
+{"event_id": "h08-e0009", "event_time": "2026-11-02T08:01:00Z", "event_type": "cohort", "payload": {"cohort": "beta"}, "seq": 2, "vehicle_id": "SYN-H08-V005"}
+{"event_id": "h08-e0010", "event_time": "2026-11-02T08:05:00Z", "event_type": "cohort", "payload": {"cohort": "employee"}, "seq": 3, "vehicle_id": "SYN-H08-V002"}
+{"event_id": "h09-e0001", "event_time": "2026-11-02T08:00:00Z", "event_type": "diagnostic", "payload": {"dtc_code": "P0A80", "payload_version": "v1", "sev": 4}, "seq": 1, "vehicle_id": "SYN-H09-V001"}
+{"event_id": "h09-e0002", "event_time": "2026-11-02T08:01:00Z", "event_type": "diagnostic", "payload": {"dtc_code": "B1000", "payload_version": "v1", "sev": 1}, "seq": 1, "vehicle_id": "SYN-H09-V002"}
+{"event_id": "h09-e0003", "event_time": "2026-11-02T08:02:00Z", "event_type": "diagnostic", "payload": {"dtc_code": "C0035", "payload_version": "v1", "sev": 0}, "seq": 1, "vehicle_id": "SYN-H09-V003"}
+{"event_id": "h09-e0004", "event_time": "2026-11-02T08:03:00Z", "event_type": "diagnostic", "payload": {"dtc": "U0100", "payload_version": "v2", "severity": "high"}, "seq": 1, "vehicle_id": "SYN-H09-V004"}
+{"event_id": "h09-e0005", "event_time": "2026-11-02T08:04:00Z", "event_type": "diagnostic", "payload": {"dtc": "P0AFA", "payload_version": "v3", "severity": "critical"}, "seq": 1, "vehicle_id": "SYN-H09-V005"}
+{"event_id": "h10-e0001", "event_time": "2026-11-02T08:00:00Z", "event_type": "delivery", "payload": {"delivered_at": "2026-10-30", "order_id": "ord-9001"}, "seq": 1, "vehicle_id": "SYN-H10-V001"}
+{"event_id": "h10-e0002", "event_time": "2026-11-02T13:00:00Z", "event_type": "delivery", "payload": {"delivered_at": "2026-10-31", "order_id": "ord-9001"}, "seq": 2, "vehicle_id": "SYN-H10-V001"}
+{"event_id": "h10-e0003", "event_time": "2026-11-02T08:10:00Z", "event_type": "delivery", "payload": {"delivered_at": "2026-10-29", "order_id": "ord-9002"}, "seq": 1, "vehicle_id": "SYN-H10-V002"}
+{"event_id": "h10-e0004", "event_time": "2026-11-02T08:20:00Z", "event_type": "delivery", "payload": {"delivered_at": "2026-10-28", "order_id": "ord-9003"}, "seq": 1, "vehicle_id": "SYN-H10-V003"}
+{"event_id": "h10-e0004", "event_time": "2026-11-02T08:20:00Z", "event_type": "delivery", "payload": {"delivered_at": "2026-10-28", "order_id": "ord-9003"}, "seq": 1, "vehicle_id": "SYN-H10-V003"}
+{"event_id": "h10-e0005", "event_time": "2026-11-02T14:40:00Z", "event_type": "delivery", "payload": {"delivered_at": "2026-10-28", "order_id": "ord-9003"}, "seq": 2, "vehicle_id": "SYN-H10-V003"}

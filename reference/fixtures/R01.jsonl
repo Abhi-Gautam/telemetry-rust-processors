@@ -1,0 +1,14 @@
+{"event_id": "r01-e0001", "event_time": "2026-11-02T08:01:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-41", "failure_code": "E200", "status": "failed"}, "seq": 1, "vehicle_id": "SYN-R01-V001"}
+{"event_id": "r01-e0002", "event_time": "2026-11-02T08:02:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-40", "failure_code": "E300", "status": "failed"}, "seq": 1, "vehicle_id": "SYN-R01-V002"}
+{"event_id": "r01-e0003", "event_time": "2026-11-02T08:03:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-41", "failure_code": "E400", "status": "failed"}, "seq": 1, "vehicle_id": "SYN-R01-V003"}
+{"event_id": "r01-e0003", "event_time": "2026-11-02T08:03:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-41", "failure_code": "E400", "status": "failed"}, "seq": 1, "vehicle_id": "SYN-R01-V003"}
+{"event_id": "r01-e0004", "event_time": "2026-11-02T08:04:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-40", "failure_code": "E999", "status": "failed"}, "seq": 1, "vehicle_id": "SYN-R01-V004"}
+{"event_id": "r01-e0005", "event_time": "2026-11-02T08:05:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-41", "status": "failed"}, "seq": 1, "vehicle_id": "SYN-R01-V005"}
+{"event_id": "r01-e0006", "event_time": "2026-11-02T08:06:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-40", "failure_code": "E100", "status": "failed"}, "seq": 1, "vehicle_id": "SYN-R01-V006"}
+{"event_id": "r01-e0007", "event_time": "2026-11-02T08:07:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-41", "failure_code": "E200", "status": "failed"}, "seq": 1, "vehicle_id": "SYN-R01-V007"}
+{"event_id": "r01-e0008", "event_time": "2026-11-02T08:08:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-40", "failure_code": "E300", "status": "failed"}, "seq": 1, "vehicle_id": "SYN-R01-V008"}
+{"event_id": "r01-e0009", "event_time": "2026-11-02T08:09:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-41", "failure_code": "E400", "status": "failed"}, "seq": 1, "vehicle_id": "SYN-R01-V009"}
+{"event_id": "r01-e0010", "event_time": "2026-11-02T08:10:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-40", "failure_code": "E999", "status": "failed"}, "seq": 1, "vehicle_id": "SYN-R01-V010"}
+{"event_id": "r01-e0011", "event_time": "2026-11-02T08:11:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-41", "status": "failed"}, "seq": 1, "vehicle_id": "SYN-R01-V011"}
+{"event_id": "r01-e0012", "event_time": "2026-11-02T08:12:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-40", "failure_code": "E100", "status": "failed"}, "seq": 1, "vehicle_id": "SYN-R01-V012"}
+{"event_id": "r01-e0013", "event_time": "2026-11-02T08:30:00Z", "event_type": "ota_status", "payload": {"campaign_id": "ota-41", "status": "succeeded"}, "seq": 1, "vehicle_id": "SYN-R01-V020"}

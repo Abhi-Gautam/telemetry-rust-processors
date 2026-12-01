@@ -1,0 +1,10 @@
+{"event_id": "h08-e0001", "event_time": "2026-11-02T08:00:00Z", "event_type": "software_version", "payload": {"version": "2.5.0"}, "seq": 1, "vehicle_id": "SYN-H08-V001"}
+{"event_id": "h08-e0002", "event_time": "2026-11-02T08:01:00Z", "event_type": "cohort", "payload": {"cohort": "employee"}, "seq": 2, "vehicle_id": "SYN-H08-V001"}
+{"event_id": "h08-e0003", "event_time": "2026-11-02T08:00:00Z", "event_type": "software_version", "payload": {"version": "2.5.0"}, "seq": 1, "vehicle_id": "SYN-H08-V002"}
+{"event_id": "h08-e0004", "event_time": "2026-11-02T08:01:00Z", "event_type": "cohort", "payload": {"cohort": "beta"}, "seq": 2, "vehicle_id": "SYN-H08-V002"}
+{"event_id": "h08-e0005", "event_time": "2026-11-02T08:00:00Z", "event_type": "software_version", "payload": {"version": "2.5.0"}, "seq": 1, "vehicle_id": "SYN-H08-V003"}
+{"event_id": "h08-e0006", "event_time": "2026-11-02T08:00:00Z", "event_type": "software_version", "payload": {"version": "2.5.0"}, "seq": 1, "vehicle_id": "SYN-H08-V004"}
+{"event_id": "h08-e0007", "event_time": "2026-11-02T08:01:00Z", "event_type": "cohort", "payload": {"cohort": "fleet"}, "seq": 2, "vehicle_id": "SYN-H08-V004"}
+{"event_id": "h08-e0008", "event_time": "2026-11-02T08:00:00Z", "event_type": "software_version", "payload": {"version": "2.5.0"}, "seq": 1, "vehicle_id": "SYN-H08-V005"}
+{"event_id": "h08-e0009", "event_time": "2026-11-02T08:01:00Z", "event_type": "cohort", "payload": {"cohort": "beta"}, "seq": 2, "vehicle_id": "SYN-H08-V005"}
+{"event_id": "h08-e0010", "event_time": "2026-11-02T08:05:00Z", "event_type": "cohort", "payload": {"cohort": "employee"}, "seq": 3, "vehicle_id": "SYN-H08-V002"}

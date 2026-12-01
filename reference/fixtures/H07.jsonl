@@ -1,0 +1,9 @@
+{"event_id": "h07-e0001", "event_time": "2026-11-02T08:10:00Z", "event_type": "location", "payload": {"lat": 37.5, "lon": -122.1}, "seq": 1, "vehicle_id": "SYN-H07-V001"}
+{"event_id": "h07-e0002", "event_time": "2026-11-02T08:20:00Z", "event_type": "location", "payload": {"lat": 37.2, "lon": -122.3}, "seq": 1, "vehicle_id": "SYN-H07-V002"}
+{"event_id": "h07-e0003", "event_time": "2026-11-02T08:30:00Z", "event_type": "location", "payload": {"lat": 37.5, "lon": -121.9}, "seq": 1, "vehicle_id": "SYN-H07-V003"}
+{"event_id": "h07-e0004", "event_time": "2026-11-02T08:40:00Z", "event_type": "location", "payload": {"lat": 37.2, "lon": -122.1}, "seq": 1, "vehicle_id": "SYN-H07-V004"}
+{"event_id": "h07-e0005", "event_time": "2026-11-02T08:50:00Z", "event_type": "location", "payload": {"lat": 37.5, "lon": -122.3}, "seq": 1, "vehicle_id": "SYN-H07-V005"}
+{"event_id": "h07-e0006", "event_time": "2026-11-02T09:00:00Z", "event_type": "location", "payload": {"lat": 47.6, "lon": -122.3}, "seq": 1, "vehicle_id": "SYN-H07-V006"}
+{"event_id": "h07-e0007", "event_time": "2026-11-02T09:10:00Z", "event_type": "location", "payload": {"lat": 47.6, "lon": -122.3}, "seq": 1, "vehicle_id": "SYN-H07-V007"}
+{"event_id": "h07-e0008", "event_time": "2026-11-02T09:20:00Z", "event_type": "location", "payload": {"lat": 47.6, "lon": -122.3}, "seq": 1, "vehicle_id": "SYN-H07-V008"}
+{"event_id": "h07-e0009", "event_time": "2026-11-03T09:00:00Z", "event_type": "location", "payload": {"lat": 37.25, "lon": -121.95}, "seq": 2, "vehicle_id": "SYN-H07-V001"}

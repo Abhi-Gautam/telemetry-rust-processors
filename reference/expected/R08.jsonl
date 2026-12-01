@@ -1,0 +1,17 @@
+{"event_id":"h03-e0001","vehicle_id":"SYN-H03-V001","dtc_code":"P0A80","severity":"critical"}
+{"event_id":"h03-e0002","vehicle_id":"SYN-H03-V001","dtc_code":"P0A80","severity":"critical"}
+{"event_id":"h03-e0003","vehicle_id":"SYN-H03-V001","dtc_code":"P0A80","severity":"critical"}
+{"event_id":"h03-e0004","vehicle_id":"SYN-H03-V001","dtc_code":"P0A80","severity":"critical"}
+{"event_id":"h03-e0005","vehicle_id":"SYN-H03-V001","dtc_code":"P0A80","severity":"critical"}
+{"event_id":"h03-e0006","vehicle_id":"SYN-H03-V001","dtc_code":"U0100","severity":"high"}
+{"event_id":"h03-e0007","vehicle_id":"SYN-H03-V002","dtc_code":"P0A80","severity":"critical"}
+{"event_id":"h09-e0001","vehicle_id":"SYN-H09-V001","dtc_code":"P0A80","severity":"critical"}
+{"event_id":"h09-e0002","vehicle_id":"SYN-H09-V002","dtc_code":"B1000","severity":"low"}
+{"event_id":"h09-e0003","vehicle_id":"SYN-H09-V003","dtc_code":"C0035","severity":"medium"}
+{"event_id":"r08-e0001","vehicle_id":"SYN-R08-V001","dtc_code":"P0A80","severity":"critical"}
+{"event_id":"r08-e0002","vehicle_id":"SYN-R08-V002","dtc_code":"P0AFA","severity":"high"}
+{"event_id":"r08-e0003","vehicle_id":"SYN-R08-V003","dtc_code":"U0100","severity":"high"}
+{"event_id":"r08-e0004","vehicle_id":"SYN-R08-V004","dtc_code":"B1000","severity":"low"}
+{"event_id":"r08-e0005","vehicle_id":"SYN-R08-V005","dtc_code":"C0035","severity":"medium"}
+{"event_id":"r08-e0006","vehicle_id":"SYN-R08-V006","dtc_code":"P0420","severity":"uncatalogued"}
+{"event_id":"r08-e0007","vehicle_id":"SYN-R08-V007","dtc_code":"P0A80","severity":"critical"}

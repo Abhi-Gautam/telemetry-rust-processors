@@ -1,0 +1,5 @@
+{"vehicle_id":"SYN-H02-V001","soh_pct":92.0,"measured_at":"2026-11-02T09:40:00Z","warranty_review":false}
+{"vehicle_id":"SYN-H02-V002","soh_pct":70.0,"measured_at":"2026-11-02T09:40:00Z","warranty_review":false}
+{"vehicle_id":"SYN-H02-V003","soh_pct":69.9,"measured_at":"2026-11-02T09:40:00Z","warranty_review":true}
+{"vehicle_id":"SYN-H02-V004","soh_pct":74.2,"measured_at":"2026-11-02T09:40:00Z","warranty_review":false}
+{"vehicle_id":"SYN-H02-V005","soh_pct":65.5,"measured_at":"2026-11-02T09:40:00Z","warranty_review":true}

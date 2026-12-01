@@ -1,0 +1,5 @@
+# Disposition of advisories that cargo-audit reports as warnings. Vulnerabilities are never ignored here.
+[advisories]
+# chrono is flagged unmaintained with no fixed release. It is only pulled in by rskafka (Kafka record
+# timestamps) in the processor binary; job logic and the replay harness do not depend on it.
+ignore = ["RUSTSEC-2026-0543"]

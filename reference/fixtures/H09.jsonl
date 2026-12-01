@@ -1,0 +1,5 @@
+{"event_id": "h09-e0001", "event_time": "2026-11-02T08:00:00Z", "event_type": "diagnostic", "payload": {"dtc_code": "P0A80", "payload_version": "v1", "sev": 4}, "seq": 1, "vehicle_id": "SYN-H09-V001"}
+{"event_id": "h09-e0002", "event_time": "2026-11-02T08:01:00Z", "event_type": "diagnostic", "payload": {"dtc_code": "B1000", "payload_version": "v1", "sev": 1}, "seq": 1, "vehicle_id": "SYN-H09-V002"}
+{"event_id": "h09-e0003", "event_time": "2026-11-02T08:02:00Z", "event_type": "diagnostic", "payload": {"dtc_code": "C0035", "payload_version": "v1", "sev": 0}, "seq": 1, "vehicle_id": "SYN-H09-V003"}
+{"event_id": "h09-e0004", "event_time": "2026-11-02T08:03:00Z", "event_type": "diagnostic", "payload": {"dtc": "U0100", "payload_version": "v2", "severity": "high"}, "seq": 1, "vehicle_id": "SYN-H09-V004"}
+{"event_id": "h09-e0005", "event_time": "2026-11-02T08:04:00Z", "event_type": "diagnostic", "payload": {"dtc": "P0AFA", "payload_version": "v3", "severity": "critical"}, "seq": 1, "vehicle_id": "SYN-H09-V005"}

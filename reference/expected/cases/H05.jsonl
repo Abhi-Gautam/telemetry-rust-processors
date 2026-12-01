@@ -1,0 +1,4 @@
+{"vehicle_id":"SYN-H05-V001","km_since_service":21000.0,"status":"service_due"}
+{"vehicle_id":"SYN-H05-V002","km_since_service":19500.0,"status":"due_soon"}
+{"vehicle_id":"SYN-H05-V003","km_since_service":18500.0,"status":"ok"}
+{"vehicle_id":"SYN-H05-V004","km_since_service":12000.0,"status":"ok"}

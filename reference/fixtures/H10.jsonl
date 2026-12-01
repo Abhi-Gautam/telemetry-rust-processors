@@ -1,0 +1,6 @@
+{"event_id": "h10-e0001", "event_time": "2026-11-02T08:00:00Z", "event_type": "delivery", "payload": {"delivered_at": "2026-10-30", "order_id": "ord-9001"}, "seq": 1, "vehicle_id": "SYN-H10-V001"}
+{"event_id": "h10-e0002", "event_time": "2026-11-02T13:00:00Z", "event_type": "delivery", "payload": {"delivered_at": "2026-10-31", "order_id": "ord-9001"}, "seq": 2, "vehicle_id": "SYN-H10-V001"}
+{"event_id": "h10-e0003", "event_time": "2026-11-02T08:10:00Z", "event_type": "delivery", "payload": {"delivered_at": "2026-10-29", "order_id": "ord-9002"}, "seq": 1, "vehicle_id": "SYN-H10-V002"}
+{"event_id": "h10-e0004", "event_time": "2026-11-02T08:20:00Z", "event_type": "delivery", "payload": {"delivered_at": "2026-10-28", "order_id": "ord-9003"}, "seq": 1, "vehicle_id": "SYN-H10-V003"}
+{"event_id": "h10-e0004", "event_time": "2026-11-02T08:20:00Z", "event_type": "delivery", "payload": {"delivered_at": "2026-10-28", "order_id": "ord-9003"}, "seq": 1, "vehicle_id": "SYN-H10-V003"}
+{"event_id": "h10-e0005", "event_time": "2026-11-02T14:40:00Z", "event_type": "delivery", "payload": {"delivered_at": "2026-10-28", "order_id": "ord-9003"}, "seq": 2, "vehicle_id": "SYN-H10-V003"}
