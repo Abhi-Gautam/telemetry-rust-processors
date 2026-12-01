@@ -1,0 +1,40 @@
+name: scope
+# Runs from the base branch (pull_request_target) and never checks out or executes PR code, so a port PR
+# cannot change this check. It keeps port lanes to job files, which also keeps ci.yml, the harness, the
+# reference and the supply-chain policy (Cargo.*, deny.toml, .cargo/) as they are on the base branch.
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, edited]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  scope:
+    name: scope
+    runs-on: ubuntu-latest
+    steps:
+      - name: Port lanes may only change job files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          BASE: ${{ github.event.pull_request.base.ref }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          case "$BASE" in
+            demo-ready|demo-owner-review) ;;
+            *) echo "base $BASE is not a port lane"; exit 0 ;;
+          esac
+          if [ "$HEAD_REF" = main ] && [ "$HEAD_REPO" = "$GITHUB_REPOSITORY" ]; then
+            echo "maintainer sync from main"; exit 0
+          fi
+          gone=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --jq '.[] | select(.status == "removed" or .status == "renamed") | .filename')
+          if [ -n "$gone" ]; then
+            echo "::error::port PRs may not delete or rename existing files"; echo "$gone"; exit 1
+          fi
+          files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --jq '.[] | .filename, (.previous_filename // empty)')
+          echo "$files"
+          bad=$(echo "$files" | grep -Ev '^crates/telemetry-jobs/src/jobs/[a-z][0-9]{2}_[a-z0-9_]+\.rs$' || true)
+          if [ -n "$bad" ]; then
+            echo "::error::port PRs may only add or change crates/telemetry-jobs/src/jobs/<id>_<name>.rs"; echo "$bad"; exit 1
+          fi
