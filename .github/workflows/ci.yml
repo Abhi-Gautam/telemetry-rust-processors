@@ -48,6 +48,10 @@ jobs:
           && !(github.head_ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository)
         working-directory: candidate
         run: |
+          gone=$(git diff --name-only --diff-filter=DR HEAD^1 HEAD)
+          if [ -n "$gone" ]; then
+            echo "::error::port PRs may not delete or rename existing files"; echo "$gone"; exit 1
+          fi
           bad=$(git diff --name-only HEAD^1 HEAD | grep -Ev '^crates/telemetry-jobs/src/jobs/[a-z][0-9]{2}_[a-z0-9_]+\.rs$' || true)
           if [ -n "$bad" ]; then
             echo "::error::port PRs may only add or change crates/telemetry-jobs/src/jobs/<id>_<name>.rs"; echo "$bad"; exit 1
@@ -100,7 +104,7 @@ jobs:
           cp "$RUNNER_TEMP/REFERENCE.json" trusted/reference/REFERENCE.json
       - name: Sandbox the binary (no network, no access to the workspace)
         run: |
-          install -m 755 candidate/.github/scripts/replay-sandboxed.sh "$RUNNER_TEMP/replay-sandboxed"
+          install -m 755 trusted/.github/scripts/replay-sandboxed.sh "$RUNNER_TEMP/replay-sandboxed"
           sudo install -d -m 755 /opt/replay-sandbox
           sudo install -m 755 candidate/target/release/replay /opt/replay-sandbox/replay
           chmod 700 "$GITHUB_WORKSPACE"
