@@ -39,10 +39,36 @@ impl Job for R05 {
                     "samples" => vs.len(),
                     "min_v" => vs.iter().copied().fold(f64::INFINITY, f64::min),
                     "max_v" => vs.iter().copied().fold(f64::NEG_INFINITY, f64::max),
-                    "avg_v" => round_half_up(vs.iter().sum::<f64>() / vs.len() as f64, 2),
+                    // Voltages carry at most 3 decimals: snap the f64 sum back to them before dividing, so a
+                    // true half (11.525) rounds up instead of landing on 11.524999… from accumulated error.
+                    "avg_v" => round_half_up(round_half_up(vs.iter().sum::<f64>(), 6) / vs.len() as f64, 2),
                     "low_samples" => vs.iter().filter(|v| **v < 11.8).count(),
                 }
             })
             .collect()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn sample(id: &str, seq: i64, v: f64) -> Event {
+        serde_json::from_value(serde_json::json!({
+            "event_id": id, "vehicle_id": "SYN-R05-V900", "event_type": "battery_12v",
+            "event_time": "2026-11-02T08:00:00Z", "seq": seq, "payload": {"voltage": v}
+        }))
+        .unwrap()
+    }
+
+    #[test]
+    fn exact_half_average_rounds_up() {
+        let events: Vec<Event> = [11.4, 11.4, 11.5, 11.8]
+            .iter()
+            .enumerate()
+            .map(|(i, v)| sample(&format!("e{i}"), i as i64, *v))
+            .collect();
+        let rows = R05.run(&events);
+        assert_eq!(rows[0]["avg_v"], serde_json::json!(11.53));
     }
 }
