@@ -1,0 +1,33 @@
+# Spark is authoritative (spark.out.*); Rust shadows the SAME bounded input to isolated rust.shadow.* topics.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: spark-legacy, namespace: telemetry-staging}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: spark-legacy}}
+  template:
+    metadata: {labels: {app: spark-legacy}}
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: spark
+          image: telemetry-spark-legacy:dev
+          imagePullPolicy: Never
+          args: ["serve", "--bootstrap", "kafka:9092", "--topic", "telemetry.raw.v1", "--jobs", "M01", "--out-prefix", "spark.out.", "--interval-s", "30"]
+          resources: {requests: {memory: 1Gi}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: rust-processor, namespace: telemetry-staging}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: rust-processor}}
+  template:
+    metadata: {labels: {app: rust-processor}}
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: rust
+          image: telemetry-rust-processors:dev
+          imagePullPolicy: Never
+          args: ["serve", "--bootstrap", "kafka:9092", "--topic", "telemetry.raw.v1", "--jobs", "M01", "--out-prefix", "rust.shadow.", "--interval-s", "30"]

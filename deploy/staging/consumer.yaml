@@ -1,0 +1,31 @@
+# Mock OTA consumer. routes.json gives every synthetic cohort exactly one authoritative source.
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: consumer-routes, namespace: telemetry-staging}
+data:
+  routes.json: |
+    {"job": "m01", "cohorts": {"canary-a": {"vehicles": ["SYN-M01-V001", "SYN-M01-V002", "SYN-M01-V003"], "source": "spark"}, "default": {"source": "spark"}}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: mock-consumer, namespace: telemetry-staging}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: mock-consumer}}
+  template:
+    metadata: {labels: {app: mock-consumer}}
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: consumer
+          image: mock-consumer:dev
+          imagePullPolicy: Never
+          env: [{name: BOOTSTRAP, value: "kafka:9092"}]
+          ports: [{containerPort: 8080}]
+          volumeMounts: [{name: routes, mountPath: /config}]
+      volumes: [{name: routes, configMap: {name: consumer-routes}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: mock-consumer, namespace: telemetry-staging}
+spec: {selector: {app: mock-consumer}, ports: [{port: 8080}]}

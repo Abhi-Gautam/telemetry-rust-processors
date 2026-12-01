@@ -1,0 +1,15 @@
+# Seeds the deterministic synthetic event set (configmap synthetic-events) into telemetry.raw.v1 once.
+apiVersion: batch/v1
+kind: Job
+metadata: {name: seed-events, namespace: telemetry-staging}
+spec:
+  backoffLimit: 4
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: seed
+          image: apache/kafka:3.8.0
+          command: ["sh", "-c", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists --topic telemetry.raw.v1 --partitions 1 && /opt/kafka/bin/kafka-console-producer.sh --bootstrap-server kafka:9092 --topic telemetry.raw.v1 < /data/all-events.jsonl"]
+          volumeMounts: [{name: events, mountPath: /data}]
+      volumes: [{name: events, configMap: {name: synthetic-events}}]
