@@ -64,7 +64,11 @@ mod tests {
 
     #[test]
     fn late_older_started_does_not_override_succeeded() {
-        let events = vec![ota("e1", 0, 1, "started"), ota("e2", 9, 3, "succeeded"), ota("e0", 1, 2, "started")];
+        let events = vec![
+            ota("e1", 0, 1, "started"),
+            ota("e2", 9, 3, "succeeded"),
+            ota("e0", 1, 2, "started"),
+        ];
         let rows = JOB.run(&events);
         assert_eq!(rows.len(), 1);
         assert_eq!(rows[0]["status"], "succeeded");
@@ -73,7 +77,11 @@ mod tests {
 
     #[test]
     fn redelivered_completion_counts_once() {
-        let events = vec![ota("e1", 0, 1, "started"), ota("e2", 9, 2, "succeeded"), ota("e2", 9, 2, "succeeded")];
+        let events = vec![
+            ota("e1", 0, 1, "started"),
+            ota("e2", 9, 2, "succeeded"),
+            ota("e2", 9, 2, "succeeded"),
+        ];
         assert_eq!(JOB.run(&events)[0]["completions"], 1);
     }
 
