@@ -19,6 +19,11 @@ impl Event {
             .unwrap_or_else(|| panic!("bad event_time {:?} on {}", self.event_time, self.event_id))
     }
 
+    /// Like [`Event::ts`] but `None` for an unparseable time, which Spark's `unix_timestamp` maps to null.
+    pub fn ts_opt(&self) -> Option<i64> {
+        parse_utc(&self.event_time)
+    }
+
     /// UTC calendar day of the event, `yyyy-MM-dd`.
     pub fn day(&self) -> &str {
         &self.event_time[..10]

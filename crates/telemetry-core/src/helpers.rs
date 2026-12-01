@@ -30,6 +30,7 @@ pub fn dedupe<'a>(events: impl IntoIterator<Item = &'a Event>) -> Vec<&'a Event>
 }
 
 /// Latest event per key by (event time, producer seq), like `Common.latestBy`. Arrival order never wins.
+/// An unparseable event time ranks below every valid one (Spark orders null last in `desc`).
 pub fn latest_by<'a, K: Ord>(
     events: impl IntoIterator<Item = &'a Event>,
     key: impl Fn(&Event) -> K,
@@ -38,7 +39,7 @@ pub fn latest_by<'a, K: Ord>(
     for e in events {
         let k = key(e);
         match out.get(&k) {
-            Some(cur) if (cur.ts(), cur.seq) >= (e.ts(), e.seq) => {}
+            Some(cur) if (cur.ts_opt(), cur.seq) >= (e.ts_opt(), e.seq) => {}
             _ => {
                 out.insert(k, e);
             }

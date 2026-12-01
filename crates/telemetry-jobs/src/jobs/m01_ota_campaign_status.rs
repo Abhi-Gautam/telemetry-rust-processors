@@ -72,4 +72,12 @@ mod tests {
         let events = vec![ota("e1", 0, 1, "started"), ota("e2", 9, 2, "succeeded"), ota("e2", 9, 2, "succeeded")];
         assert_eq!(JOB.run(&events)[0]["completions"], 1);
     }
+
+    #[test]
+    fn unparseable_time_ranks_below_valid_times() {
+        let mut bad = ota("e3", 30, 9, "failed");
+        bad.event_time = "not-a-time".into();
+        let rows = JOB.run(&[ota("e1", 0, 1, "started"), bad]);
+        assert_eq!(rows[0]["status"], "started");
+    }
 }
