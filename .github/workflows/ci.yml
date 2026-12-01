@@ -8,69 +8,157 @@ permissions:
   contents: read
 env:
   CARGO_TERM_COLOR: always
+  RUST_TOOLCHAIN: 1.99.1
 jobs:
   build:
     name: build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
           components: rustfmt, clippy
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
       - run: cargo fmt --all --check
       - name: rustfmt job files (registered via build.rs, invisible to cargo fmt)
         run: rustfmt --edition 2021 --check crates/telemetry-jobs/src/jobs/*.rs
-      - run: cargo clippy --workspace --all-targets -- -D warnings
-      - run: cargo test --workspace
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo test --workspace --locked
 
+  # The judge (harness, reference data, job list, sandbox) never comes from the code under test:
+  # the harness is read from the base commit, fixtures and expected outputs from the Spark repo at the
+  # pinned SHA, and the replay binary runs without network access or read access to the workspace.
   parity:
     name: parity
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Reference and harness are unchanged by this PR
-        if: github.event_name == 'pull_request'
+      - name: Check out the candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: candidate
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Port lanes may only change job files
+        if: >-
+          github.event_name == 'pull_request'
+          && (github.base_ref == 'demo-ready' || github.base_ref == 'demo-owner-review')
+          && !(github.head_ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository)
+        working-directory: candidate
         run: |
-          git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
-          if git diff --name-only FETCH_HEAD HEAD -- reference harness .github | grep .; then
-            echo "::error::reference/, harness/ and .github/ are maintainer-controlled"; exit 1
+          gone=$(git diff --name-only --diff-filter=DR HEAD^1 HEAD)
+          if [ -n "$gone" ]; then
+            echo "::error::port PRs may not delete or rename existing files"; echo "$gone"; exit 1
           fi
-      - name: Read pinned reference SHA
+          bad=$(git diff --name-only HEAD^1 HEAD | grep -Ev '^crates/telemetry-jobs/src/jobs/[a-z][0-9]{2}_[a-z0-9_]+\.rs$' || true)
+          if [ -n "$bad" ]; then
+            echo "::error::port PRs may only add or change crates/telemetry-jobs/src/jobs/<id>_<name>.rs"; echo "$bad"; exit 1
+          fi
+      # Build before any expected output (Spark checkout, base reference, git history) exists on the runner.
+      - name: Remove expected outputs, harness and git history from the candidate before building it
+        run: |
+          jq -e . candidate/reference/REFERENCE.json > "$RUNNER_TEMP/REFERENCE.json"
+          (cd candidate/reference/expected && find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$RUNNER_TEMP/vendored-expected.sha256"
+          rm -rf candidate/reference/expected candidate/harness candidate/.git
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+      - name: Build the replay binary from the candidate
+        working-directory: candidate
+        run: cargo build --release --locked -p replay
+      - name: Check out the harness from the base commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          path: trusted
+          persist-credentials: false
+      - name: Validate the reference pin
         id: ref
-        run: echo "sha=$(jq -r .sha reference/REFERENCE.json)" >> "$GITHUB_OUTPUT"
+        run: |
+          repo=$(jq -r .repo "$RUNNER_TEMP/REFERENCE.json")
+          sha=$(jq -r .sha "$RUNNER_TEMP/REFERENCE.json")
+          [ "$repo" = "Abhi-Gautam/telemetry-spark-legacy" ] || { echo "::error::unexpected reference repo: $repo"; exit 1; }
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::reference sha must be a full 40-character commit id"; exit 1; }
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
       - name: Check out the Spark reference at the pinned SHA
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: Abhi-Gautam/telemetry-spark-legacy
           ref: ${{ steps.ref.outputs.sha }}
           path: spark-reference
-      - name: Vendored reference matches the Spark repo
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pinned SHA is on the Spark repository's main history
         run: |
-          diff -r spark-reference/fixtures reference/fixtures
-          diff -r spark-reference/expected reference/expected
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
-      - run: cargo build --release -p replay
+          git -C spark-reference merge-base --is-ancestor "${{ steps.ref.outputs.sha }}" origin/main \
+            || { echo "::error::pinned sha is not an ancestor of telemetry-spark-legacy main"; exit 1; }
+      - name: Vendored reference matches the Spark repo; judge with the Spark copy
+        run: |
+          diff -r spark-reference/fixtures candidate/reference/fixtures
+          (cd spark-reference/expected && find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$RUNNER_TEMP/spark-expected.sha256"
+          diff "$RUNNER_TEMP/spark-expected.sha256" "$RUNNER_TEMP/vendored-expected.sha256"
+          rm -rf trusted/reference/fixtures trusted/reference/expected
+          cp -r spark-reference/fixtures spark-reference/expected trusted/reference/
+          cp "$RUNNER_TEMP/REFERENCE.json" trusted/reference/REFERENCE.json
+      - name: Sandbox the binary (no network, no access to the workspace)
+        env:
+          MAIN_SYNC: ${{ github.event_name == 'pull_request' && github.head_ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository }}
+        run: |
+          # Only a maintainer sync from this repo's main may bring its own wrapper, and only to a base
+          # that predates it. Every other run uses the base commit's copy.
+          wrapper=trusted/.github/scripts/replay-sandboxed.sh
+          if [ ! -f "$wrapper" ] && [ "$MAIN_SYNC" = true ]; then
+            wrapper=candidate/.github/scripts/replay-sandboxed.sh
+          fi
+          install -m 755 "$wrapper" "$RUNNER_TEMP/replay-sandboxed"
+          sudo install -d -m 755 /opt/replay-sandbox
+          sudo install -m 755 candidate/target/release/replay /opt/replay-sandbox/replay
+          chmod 700 "$GITHUB_WORKSPACE"
+      - name: Independent job list (job file names, not the binary under test)
+        id: jobs
+        run: |
+          dir=candidate/crates/telemetry-jobs/src/jobs
+          other=$(ls "$dir" | grep -Ev '^[a-z][0-9]{2}_[a-z0-9_]+\.rs$' || true)
+          [ -z "$other" ] || { echo "::error::unexpected files in jobs/: $other"; exit 1; }
+          files=$(ls "$dir" | cut -c1-3 | tr a-z A-Z | sort)
+          dups=$(echo "$files" | uniq -d)
+          [ -z "$dups" ] || { echo "::error::duplicate job ids: $dups"; exit 1; }
+          listed=$("$RUNNER_TEMP/replay-sandboxed" list | awk '{print $1}' | sort)
+          if [ "$files" != "$listed" ]; then
+            echo "::error::replay list disagrees with the job files"; diff <(echo "$files") <(echo "$listed"); exit 1
+          fi
+          [ -n "$files" ] || { echo "::error::no jobs found"; exit 1; }
+          echo "ids=$(echo $files | tr ' ' ',')" >> "$GITHUB_OUTPUT"
       - name: Replay every ported job against the reference
-        run: python3 harness/parity.py
+        run: python3 trusted/harness/parity.py --bin "$RUNNER_TEMP/replay-sandboxed" --jobs "${{ steps.jobs.outputs.ids }}"
       - if: always()
-        run: cat reports/parity.md >> "$GITHUB_STEP_SUMMARY" || true
+        run: cat trusted/reports/parity.md >> "$GITHUB_STEP_SUMMARY" || true
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: parity-report
-          path: reports/
+          path: trusted/reports/
 
   security:
     name: security
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: taiki-e/install-action@v2
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          tool: cargo-audit,cargo-deny
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+      - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2
+        with:
+          tool: cargo-audit@0.23.0,cargo-deny@0.22.2
+      - name: No cargo source or build overrides
+        run: |
+          if [ -e .cargo/config ] || [ -e .cargo/config.toml ]; then
+            echo "::error::.cargo/config overrides are not allowed"; exit 1
+          fi
       - name: RustSec advisories
         run: cargo audit --deny warnings
       - name: Licenses, bans and sources
