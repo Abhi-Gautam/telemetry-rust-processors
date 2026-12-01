@@ -19,6 +19,8 @@ jobs:
           components: rustfmt, clippy
       - uses: Swatinem/rust-cache@v2
       - run: cargo fmt --all --check
+      - name: rustfmt job files (registered via build.rs, invisible to cargo fmt)
+        run: rustfmt --edition 2021 --check crates/telemetry-jobs/src/jobs/*.rs
       - run: cargo clippy --workspace --all-targets -- -D warnings
       - run: cargo test --workspace
 
